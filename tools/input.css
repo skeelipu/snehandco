@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  :focus-visible { outline: 2px solid #292724; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  /* Stitch used a plain input look; keep tailwind-forms but match the design tokens */
+  [type='text'], [type='email'], [type='tel'], textarea, select {
+    @apply rounded-sm border-hairline bg-ivory text-charcoal;
+  }
+  [type='text']:focus, [type='email']:focus, [type='tel']:focus, textarea:focus, select:focus {
+    @apply border-charcoal ring-0;
+  }
+  [type='checkbox'], [type='radio'] { @apply text-charcoal border-charcoal focus:ring-charcoal; }
+}
+
+@layer components {
+  .field { @apply w-full bg-ivory border border-hairline rounded-sm px-4 py-3 font-body text-body-sm text-charcoal; }
+  .btn-primary { @apply bg-terracotta text-on-terracotta px-6 py-3.5 rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed; }
+  .btn-dark { @apply bg-charcoal text-on-charcoal px-5 py-2.5 rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-terracotta hover:text-on-terracotta transition-colors duration-state-change disabled:opacity-60; }
+  .btn-ghost { @apply border border-hairline bg-ivory text-charcoal px-5 py-2.5 rounded-sm font-label text-label-md uppercase tracking-widest hover:border-charcoal transition-colors duration-state-change; }
+
+  /* Votable controls (polls). aria-pressed drives the selected look. */
+  .vote-btn { @apply bg-ivory border border-hairline text-charcoal px-4 py-2.5 rounded-sm font-label text-label-sm uppercase tracking-widest hover:border-charcoal transition-colors duration-state-change; }
+  .vote-btn[aria-pressed='true'] { @apply bg-charcoal text-on-charcoal border-charcoal; }
+  .chip-btn { @apply bg-beige border border-hairline text-charcoal px-5 py-2.5 rounded-sm font-label text-label-md uppercase tracking-widest hover:border-charcoal transition-colors duration-state-change; }
+  .chip-btn[aria-pressed='true'] { @apply bg-terracotta text-on-terracotta border-terracotta; }
+  .poll-opt { @apply text-left bg-beige border border-hairline hover:border-charcoal p-3.5 rounded-sm font-body text-body-sm text-charcoal transition-colors duration-state-change; }
+  .poll-opt[aria-pressed='true'] { @apply border-2 border-terracotta bg-ivory; }
+  .vote-btn:disabled, .chip-btn:disabled, .poll-opt:disabled { @apply cursor-default; }
+  .vote-btn:disabled:not([aria-pressed='true']), .chip-btn:disabled:not([aria-pressed='true']), .poll-opt:disabled:not([aria-pressed='true']) { @apply opacity-50 hover:border-hairline; }
+
+  .opt-label { @apply bg-ivory border border-hairline p-3.5 rounded-sm flex items-center gap-3 cursor-pointer font-body text-body-sm text-charcoal; }
+  .opt-label:has(input:checked) { @apply border-terracotta; box-shadow: inset 0 0 0 1px #B77B65; }
+
+  .pencil-tick { stroke-dasharray: 40; stroke-dashoffset: 0; animation: drawTick 0.6s ease-out; }
+}
+
+@keyframes drawTick { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }

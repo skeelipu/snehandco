@@ -1,148 +1,89 @@
-# Sneh & Co — Waitlist Website
+# Sneh & Co. — pre-launch site (v2)
 
-**Made for everyday moments.**
-A coming-soon / waitlist page for Sneh & Co, an everyday Indian clothing brand launching Jul–Aug 2026.
+Static site (no build step) plus Netlify Functions. Design from Stitch; brand rules from the Brand Strategy & Project Plan v1.0.
+Live at **snehandco.com**. Contact: hello@snehandco.com · Instagram: instagram.com/sneh_co
 
----
-
-## What this is
-
-A single-file static website (`snehandco_final.html`) that serves as the brand's pre-launch presence. No framework, no build step, no dependencies beyond Google Fonts. Download the file, swap in two config values, and deploy.
-
-**What it does:**
-- Shows the full launch collection (banner image + 5 product cards)
-- Captures waitlist emails via Brevo (formerly Sendinblue)
-- Displays a live countdown to the launch date
-- Shows a running waitlist count
-
----
-
-## File structure
+## What is in the repo
 
 ```
-snehandco_final.html    # The entire website — HTML, CSS, JS, and images in one file
-README.md               # This file
+index.html  sneh-everyday.html  sneh-little.html  sneh-rewear.html
+our-story.html  journal.html  join.html  privacy.html  404.html
+favicon.ico  favicon-32.png  apple-touch-icon.png  CNAME  robots.txt  sitemap.xml
+assets/  logo.png (original)  logo-crop.png (transparent, used on site)  css/site.css  js/site.js  img/
+netlify.toml  package.json  .env.example
+netlify/functions/
+   subscribe.js      Founding List signup  -> Brevo
+   vote.mjs          one vote per visitor per poll  -> Netlify Blobs
+   counts.mjs        live honest counters + poll results (hidden until 20 votes)
+   survey.mjs        anonymous Sneh Little (6 steps) and Everyday (3 steps) surveys  -> Blobs
+   suggest.mjs       anonymous suggestion box  -> Blobs
+   admin-export.mjs  token-protected export of surveys, suggestions, raw poll counts
+   _shared/          poll + survey allow-lists, helpers
+tools/              only needed if you change the design (see bottom)
 ```
 
-All product images and the logo are base64-embedded directly in the HTML. No external image hosting required.
+## Data flow
 
----
+| Visitor action | Page | Goes to | Stored in |
+|---|---|---|---|
+| "Count Me In" / "Join Sneh & Co." (consent ticked) | Home, Everyday, Rewear, Join | `/.netlify/functions/subscribe` | **Brevo** list `BREVO_FOUNDING_LIST_ID` |
+| "I'm interested", "Vote…", poll buttons, chips | Home, Everyday, Little, Rewear, Journal | `/vote` then `/counts` | Netlify Blobs `votes` (anonymous browser id) |
+| Parent / Everyday survey | Little, Everyday | `/survey` | Netlify Blobs `surveys` (no contact data) |
+| Suggestion box | Journal | `/suggest` | Netlify Blobs `suggestions` |
+| Page and section views, clicks, signups | all | Google Analytics 4 `G-089S2098W9` (unchanged) | GA4 |
 
-## Setup before deploying
+Brevo contact fields written: `FIRSTNAME`, `SMS` (phone), `WHATSAPP`, `INTERESTS`, `ROLE`, `CONSENT_TS`, `SOURCE` (e.g. `home`, `join`, `rewear`, `everyday`), `SIGNUP_DATE`.
 
-Open `snehandco_final.html` in any text editor and find the config block near the bottom of the file (inside the `<script>` tag):
+## Setup checklist (do these in order)
 
-```js
-const BREVO_API_KEY = 'YOUR_BREVO_API_KEY_HERE';
-const BREVO_LIST_ID = 3;
+1. **Brevo — new list.** Contacts → Lists → create **"Sneh & Co Founding List"**. Note its numeric ID.
+   Do not reuse the old waitlist list: those people were told waitlist members get "first access", and this site promises no early access.
+2. **Brevo — contact attributes** (Contacts → Settings → Contact attributes). Create exactly these names if missing:
+   `INTERESTS` (Text), `ROLE` (Text), `CONSENT_TS` (Text), `SOURCE` (Text), `SIGNUP_DATE` (Date).
+   `FIRSTNAME`, `SMS` and `WHATSAPP` already exist by default. If an attribute is missing, the function still saves the signup (it retries with fewer fields) but you lose that data.
+3. **Netlify — environment variables** (Site configuration → Environment variables):
+   - `BREVO_API_KEY` — keep your existing value.
+   - `BREVO_FOUNDING_LIST_ID` — the new list ID from step 1. **Required. Signups return an error without it.**
+   - `ADMIN_TOKEN` — a long random string you invent (for the export endpoint).
+   - Leave `BREVO_LIST_ID` as is; the new code does not use it.
+4. **Netlify — confirm it serves snehandco.com.** The old repo has a `CNAME` file (a GitHub Pages leftover), but the form needs Netlify Functions. In Netlify: Add new site → Import from Git → pick this repo. Build command: *(empty)*. Publish directory: `.` (netlify.toml already says this). Domain settings: snehandco.com. If you already had a `netlify.toml`, replace it with this one.
+5. **Deploy**, then test on the live site: submit the Home form with your own email, check it appears in the Founding List in Brevo with the attributes above.
+6. **Localise images.** The 9 Stitch photos are hot-linked from Google and can expire. On your computer run `python3 tools/localize-images.py`, then commit `assets/img/` and the changed `.html` files.
+7. **Real photos.** Every photo is labelled "Visual inspiration". When you have real photography, replace the images and keep the captions honest.
+8. **Instagram.** Footer links to `instagram.com/sneh_co` (the handle in your old site's code). The old README said `snehandco`. Fix the footer link in `tools/build_site.py` if `sneh_co` is wrong.
+
+## Reading your data
+
 ```
-
-Replace these two values:
-
-| Variable | What to put |
-|---|---|
-| `BREVO_API_KEY` | Your Brevo API key (see below) |
-| `BREVO_LIST_ID` | The numeric ID of your Brevo contact list |
-
-Also check and update:
-
-```js
-const launchDate = new Date('2026-07-15T00:00:00+05:30');
+curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" https://snehandco.com/.netlify/functions/admin-export
+curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" "https://snehandco.com/.netlify/functions/admin-export?type=suggestions"
 ```
+`type` can be `suggestions`, `surveys` or `polls`. Poll counts here ignore the public 20-vote threshold. Contacts live in Brevo.
 
-Change `2026-07-15` to your confirmed launch date. The countdown on the site is live and calculated from this value.
+## Honesty rules built in
 
-And in the footer:
+- No countdown, launch date, prices, stock, cart, reviews or product claims. Fabric = "exploring, not yet verified, no supplier chosen".
+- Counters show real numbers only: `0 garments made · 0 suppliers chosen`, plus live voters and answers.
+- Poll results stay hidden until a poll has 20 votes, so early numbers never mislead.
+- Sneh Rewear is labelled "Concept under research. Not active." on every page.
+- Joining never promises access. Consent is required on every form and stored with a timestamp (`CONSENT_TS`).
 
-```html
-<a href="https://instagram.com/snehandco" ...>Instagram</a>
-<a href="mailto:hello@snehandco.com">Contact</a>
+## Things added that were not in the Stitch design (review them)
+
+- Mobile menu, mobile progress line, and a ruler that follows the page sections.
+- Everyday survey steps 2 and 3 (price band, biggest frustration). Stitch only showed step 1. Adult price bands (Under ₹999 … ₹4,000+) are my placeholders for research; edit in `tools/build_site.py`.
+- Journal "Learn" cards say **Coming soon** (no articles exist yet).
+- Privacy page expanded to match what the code really does (Brevo, Netlify, Google Analytics, anonymous votes, retention). Have it reviewed before launch.
+- Removed from the design: fake poll percentages, the "Founder portrait slot" placeholder, and every "Sneh Circle" mention (now "Founding List").
+
+## Local development
+
+`npm install` (installs `@netlify/blobs`), then `npx netlify dev` to run pages and functions together. Put the env vars from `.env.example` in a local `.env`.
+
+## Changing the design (optional)
+
+`tools/build_site.py` regenerates the pages from a Stitch export; `tools/tailwind.config.js` + `tools/input.css` compile `assets/css/site.css`.
 ```
-
-Update the Instagram handle and contact email to your actual ones.
-
----
-
-## Setting up Brevo (free email backend)
-
-Brevo's free tier supports unlimited contacts and 300 emails/day — enough for a waitlist.
-
-1. Sign up at [brevo.com](https://brevo.com) (free, no credit card)
-2. Go to **Settings → API Keys → Generate a new API key** — copy it
-3. Go to **Contacts → Lists → Create a list** named "Sneh & Co Waitlist" — note the list ID shown next to it
-4. Paste both values into the config block above
-
-Every signup will appear in your Brevo contact list, tagged with the form source (`hero` or `footer`) and the date signed up. You can export to CSV anytime, or connect to Razorpay/Mailchimp later.
-
----
-
-## Deployment
-
-The site is a single HTML file. Three zero-cost options:
-
-### GitHub Pages
-1. Create a GitHub repo named `snehandco`
-2. Rename the file to `index.html` (required by GitHub Pages)
-3. Upload to the repo
-4. Go to **Settings → Pages → Source → Deploy from branch → main → / (root)**
-5. Live at `yourusername.github.io/snehandco` within ~2 minutes
-6. Custom domain: add it in Pages settings, then add a `CNAME` record at your registrar pointing to `yourusername.github.io`
-
----
-
-## Brand reference
-
-| Element | Value |
-|---|---|
-| Brand name | Sneh & Co |
-| Tagline | Made for everyday moments |
-| Launch window | July – August 2026 |
-| Starting price | ₹2,799 |
-| Fabric | SnehWeave — 50% banana fiber, 50% cotton |
-| Fabric weight | 155 GSM |
-| Launch colourways | Mitti Beige, Charcoal Black |
-| Launch silhouettes | Root Tie-Back Shirt (Women), Root Kurta-Shirt (Men) |
-| City | Bengaluru, India |
-
-**Colour palette:**
-
-| Name | Hex |
-|---|---|
-| Ink | `#1A1916` |
-| Mitti Beige | `#E6D9C8` |
-| Mitti Mid | `#C8B69E` |
-| Dust | `#8C7B6B` |
-| Paper | `#F8F4EE` |
-| Charcoal | `#2A2825` |
-
-**Typography:**
-- Display / headings: Cormorant Garamond (Google Fonts) — Light 300, italic variant
-- Body / UI: DM Sans (Google Fonts) — Light 300, Regular 400, Medium 500
-
----
-
-## Updating the waitlist count
-
-The count shown on the site (`247+` by default) is a seed number in the JS. Update it periodically to reflect actual signups:
-
-```js
-let waitlistCount = 247;  // ← update this to your real count
+python3 tools/build_site.py /path/to/stitch_export_folder
+cd tools && npm install && npm run css
 ```
-
-Once Brevo is connected, you can pull the real count from Brevo's API and replace this with a live fetch if needed.
-
----
-
-## What's not included
-
-- **Payment / checkout** — intentional. This is a waitlist-only page. Razorpay integration comes at launch.
-- **CMS** — all content is hardcoded. Edit the HTML directly to update copy or images.
-- **Analytics** — add Google Analytics or Plausible by pasting their script tag before `</body>`.
-- **Men's product page** — currently both men's shirts link to the waitlist. Separate PDPs come at launch.
-
----
-
-## Contact
-
-hello@snehandco.com
-[instagram.com/snehandco](https://instagram.com/snehandco)

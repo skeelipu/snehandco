@@ -1,0 +1,10 @@
+{
+  "name": "snehandco-site",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Sneh & Co. pre-launch site. Static pages plus Netlify Functions (Brevo signups, polls, surveys).",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
