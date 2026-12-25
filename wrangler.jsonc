@@ -1,0 +1,9 @@
+{
+  "name": "snehandco",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": { "@netlify/blobs": "./worker/blobs.js" },
+  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/.netlify/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "snehandco", "database_id": "PASTE_ID_HERE" }]
+}

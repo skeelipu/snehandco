@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listing Standards &amp; Buyer Protection — Sneh &amp; Co. — Sneh Again</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#344635',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4B5E4B',
+        'on-primary-container': '#F6FFF1',
+        'secondary': '#506351',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E5CE',
+        'on-secondary-container': '#233525',
+        'tertiary': '#633435',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#4E2325',
+        'dusty-rose': '#B57A7A',
+        'background': '#FFF8F4',
+        'on-background': '#201B13',
+        'surface': '#FFF8F4',
+        'surface-dim': '#E4D8CC',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEF2E5',
+        'surface-container': '#F8ECE0',
+        'surface-container-high': '#F2E6DA',
+        'surface-container-highest': '#EDE1D4',
+        'on-surface': '#201B13',
+        'surface-variant': '#E0E4DB',
+        'on-surface-variant': '#434842',
+        'outline': '#747871',
+        'outline-variant': '#C3C8C0',
+        'inverse-surface': '#362F27',
+        'inverse-on-surface': '#FBEFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E4',
+        'on-success-container': '#163B22',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#4A2E00',
+        'info': '#2B5B7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCEEF8',
+        'on-info-container': '#14344A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script></head>
+<body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Announcement Strip -->
+    <div class="bg-primary text-on-primary px-gutter-md py-2 text-center">
+      <p class="font-label text-label-sm tracking-wide truncate">
+        Sneh Again · Bengaluru Pilot · Every listing personally reviewed before publication
+      </p>
+    </div>
+
+    <!-- Storefront Header (Shell Parity with SnehHome & SnehCatalogue) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg flex-1">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Primary categories" class="hidden lg:flex items-center gap-gutter-lg">
+            <a href="catalogue.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sneh Everyday</a>
+            <a href="catalogue.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sneh Little</a>
+            <a href="index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
+            <a href="sell.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Sell with Sneh</a>
+          </nav>
+        </div>
+
+        <!-- Centered Brand Logo & Wordmark -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-11 w-11 object-contain mix-blend-multiply">
+          <div class="flex flex-col items-start">
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none">Sneh &amp; Co.</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase">Sneh Again</span>
+          </div>
+        </a>
+
+        <div class="flex items-center justify-end gap-gutter-sm lg:gap-gutter-md flex-1">
+          <a href="listing-standards.html" class="hidden xl:inline-block font-label text-label-md text-primary underline underline-offset-4">Listing Standards</a>
+          <a href="sign-in.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">person_outline</span>
+            <span>Sign In</span>
+          </a>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Saved garments" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface transition-colors duration-state-change hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Shopping bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface transition-colors duration-state-change hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm">
+          <a href="catalogue.html" class="font-label text-label-lg text-on-surface py-1.5">Sneh Everyday</a>
+          <a href="catalogue.html" class="font-label text-label-lg text-on-surface py-1.5">Sneh Little</a>
+          <a href="index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant py-1.5">How It Works</a>
+          <a href="sell.html" class="font-label text-label-lg text-on-surface-variant py-1.5">Sell with Sneh</a>
+          <a href="listing-standards.html" class="font-label text-label-lg text-primary py-1.5">Listing Standards</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-3xl">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">Approval-First Marketplace</span>
+            </span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Every listing reviewed with care before it meets another family
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Sneh Again is built on honest condition disclosures, actual garment photographs, and protected buyer payments. Sellers keep clothes safely at home until ordered—and we review every submission personally before it goes live.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="#condition-grades" class="rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              Condition Grades
+            </a>
+            <a href="#buyer-protection" class="rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-lg py-3 font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              Buyer Protection
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Condition Grades -->
+      <section id="condition-grades" class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Our 4 Condition Grades</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Every garment is assigned one of four transparent grades during review so buyers know exactly what to expect.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="self-start inline-flex rounded-full bg-success-container text-on-success-container px-3 py-1 font-label text-label-sm">New with Tags</span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Unworn, original tags</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Never worn or washed, with original brand price or care tags still attached. Common for outgrown baby gifts.
+            </p>
+          </article>
+
+          <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="self-start inline-flex rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm">Like New</span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Worn once or twice</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              No visible signs of wear, fading, or pilling. Buttons, zips, and seams are completely intact and freshly laundered.
+            </p>
+          </article>
+
+          <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="self-start inline-flex rounded-full bg-surface-container-low text-on-surface px-3 py-1 font-label text-label-sm border border-outline-variant">Nicely Maintained</span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Lightly loved</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Clean, well-cared-for fabric with minimal wash softness. Any minor wear—like a missing spare button—is disclosed upfront.
+            </p>
+          </article>
+
+          <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="self-start inline-flex rounded-full bg-warning-container text-on-warning-container px-3 py-1 font-label text-label-sm">Gently Used</span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Everyday comfort</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Honest everyday wear such as slight colour softening, priced accordingly. Still free of stains, holes, or broken closures.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: What We Accept vs. Decline -->
+      <section class="bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">What We Accept &amp; What We Decline</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              In our Bengaluru pilot, Sneh Again focuses exclusively on pre-loved clothing for women and children up to 12 years.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Accepted -->
+            <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">check_circle</span>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Welcomed on Sneh Again</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-sm text-success shrink-0" aria-hidden="true">done</span>
+                  <span><strong>Sneh Everyday:</strong> Women&#39;s kurtas, dresses, tops, trousers, co-ord sets, occasion wear, maternity, and nursing-friendly clothing.</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-sm text-success shrink-0" aria-hidden="true">done</span>
+                  <span><strong>Sneh Little:</strong> Newborn (0–3m) up to 12 years—rompers, onesies, frocks, tees, trousers, ethnic wear, and clothing sets.</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-sm text-success shrink-0" aria-hidden="true">done</span>
+                  <span><strong>All brands welcome:</strong> Indian labels, boutique pieces, handloom, and quality unbranded garments.</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-sm text-success shrink-0" aria-hidden="true">done</span>
+                  <span>Freshly laundered, odour-free items photographed in natural daylight.</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Declined -->
+            <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-error" aria-hidden="true">cancel</span>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Not Accepted at This Stage</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-sm text-error shrink-0" aria-hidden="true">close</span>
+                  <span><strong>Non-clothing items:</strong> Toys, strollers, cribs, baby gear, shoes, handbags, or household goods.</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-sm text-error shrink-0" aria-hidden="true">close</span>
+                  <span><strong>Visible damage:</strong> Permanent food or ink stains, tears, heavy pilling, stretched elastic, or broken zippers.</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-sm text-error shrink-0" aria-hidden="true">close</span>
+                  <span><strong>Intimate wear &amp; swimwear:</strong> Undergarments, innerwear, or used swimwear for hygiene reasons.</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-sm text-error shrink-0" aria-hidden="true">close</span>
+                  <span>Catalogues, stock photos, or heavily filtered images that hide the garment&#39;s real texture.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 4-Photo Standard -->
+      <section class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">4-Photo Verification Standard</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Every seller submits four clear photographs of the actual garment so buyers never have to guess.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <figure class="flex flex-col gap-gutter-sm">
+            <img src="images/image_1.png" alt="Full front view in natural daylight" class="aspect-[3/4] w-full object-cover rounded-lg border border-outline-variant">
+            <figcaption class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-on-surface">1. Full Front View</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Laid flat or on a hanger in even daylight.</span>
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col gap-gutter-sm">
+            <img src="images/image_2.png" alt="Full back view showing seams and closures" class="aspect-[3/4] w-full object-cover rounded-lg border border-outline-variant">
+            <figcaption class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-on-surface">2. Full Back View</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Shows back drape, buttons, and hem.</span>
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col gap-gutter-sm">
+            <img src="images/image_3.png" alt="Inner brand and size tag" class="aspect-[3/4] w-full object-cover rounded-lg border border-outline-variant">
+            <figcaption class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-on-surface">3. Brand &amp; Size Tag</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Confirms size, fabric, and care label.</span>
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col gap-gutter-sm">
+            <img src="images/image_4.png" alt="Close-up of fabric weave and texture" class="aspect-[3/4] w-full object-cover rounded-lg border border-outline-variant">
+            <figcaption class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-on-surface">4. Fabric Close-Up</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Reveals true weave, print, and condition.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Section 4: Buyer Protection -->
+      <section id="buyer-protection" class="bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Sneh &amp; Co. Buyer Protection</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Because sellers keep garments at home until ordered, we protect every order from checkout to doorstep delivery.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">fact_check</span>
+              <h3 class="font-title text-title-md text-on-surface">24-Hr Reconfirmation</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Sellers reconfirm availability and condition within 24 hours of your order. If unavailable, you receive an instant full refund.
+              </p>
+            </article>
+
+            <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">lock</span>
+              <h3 class="font-title text-title-md text-on-surface">Escrow-Held Payment</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Your payment stays protected with Sneh &amp; Co. and is only settled to the seller after safe delivery.
+              </p>
+            </article>
+
+            <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">assignment_return</span>
+              <h3 class="font-title text-title-md text-on-surface">48-Hr Mismatch Return</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                If a garment arrives with an undisclosed stain, tear, or wrong size, report it within 48 hours for a free pickup and full refund.
+              </p>
+            </article>
+
+            <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">local_shipping</span>
+              <h3 class="font-title text-title-md text-on-surface">Bengaluru Pilot Delivery</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Tracked doorstep pickup and delivery across Bengaluru neighbourhoods within 2–4 business days.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: FAQ Accordion -->
+      <section class="max-w-3xl mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-lg">
+        <div class="text-center flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Common Questions</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Clear answers on hygiene, pricing, and how our review works.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <details open class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+            <summary class="font-title text-title-md text-on-surface cursor-pointer">Does Sneh &amp; Co. physically inspect every garment before listing?</summary>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-sm text-pretty">
+              No—our Bengaluru pilot uses a seller-retained model so families don&#39;t have to ship clothes to a warehouse upfront. Instead, we review all four photographs, brand tags, and condition disclosures before approving a listing, and back every purchase with our 48-hour mismatch return guarantee.
+            </p>
+          </details>
+
+          <details class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+            <summary class="font-title text-title-md text-on-surface cursor-pointer">How are pre-loved garments priced?</summary>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-sm text-pretty">
+              Sellers set their asking price using our guidance—typically 50% to 75% below original retail MRP depending on condition grade and brand. During review, we ensure pricing feels fair for families.
+            </p>
+          </details>
+
+          <details class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+            <summary class="font-title text-title-md text-on-surface cursor-pointer">What if a garment does not fit me or my child?</summary>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-sm text-pretty">
+              Every listing includes chest/length or age sizing notes. While change-of-mind fit returns aren&#39;t supported on single-piece pre-loved items, any sizing inaccuracy or undisclosed flaw is fully covered by our 48-hour return policy.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Bottom CTA Band -->
+      <section class="bg-surface-container-low border-t border-outline-variant">
+        <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-xl">
+            <h2 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Loved once. Ready for another story.</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Explore reviewed pre-loved wardrobes for women and children, or share outgrown pieces from your own home.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <a href="catalogue.html" class="rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              Explore Sneh Again
+            </a>
+            <a href="sell.html" class="rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-lg py-3 font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              Sell with Sneh
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity with SnehHome & SnehCatalogue) -->
+    <footer class="bg-surface-container border-t border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="images/image_5.png" alt="Sneh &amp; Co. logo" class="h-14 w-14 object-contain mix-blend-multiply">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-on-surface leading-none">Sneh &amp; Co.</span>
+                <span class="font-label text-label-sm text-secondary tracking-widest uppercase mt-1">Sneh Again</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Sneh Again — a curated, approval-first pre-loved clothing marketplace for women and children in India. Pilot community in Bengaluru.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Marketplace</h3>
+            <a href="catalogue.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Everyday</a>
+            <a href="catalogue.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Little</a>
+            <a href="sell.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Sell with Sneh</a>
+            <a href="index.html#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-primary">How It Works</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Trust &amp; Standards</h3>
+            <a href="listing-standards.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Listing Standards</a>
+            <a href="#buyer-protection" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Buyer Protection</a>
+            <a href="shipping-returns.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shipping and Returns</a>
+            <a href="about.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">About Sneh &amp; Co.</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Connect</h3>
+            <a href="contact.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Contact</a>
+            <a href="privacy.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy Policy</a>
+            <a href="terms.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms and Conditions</a>
+            <a href="https://instagram.com/sneh_co" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Instagram</a>
+          </div>
+        </div>
+
+        <div class="mt-gutter-xl pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant">© 2026 Sneh &amp; Co., Bengaluru. All listings reviewed before publication.</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Prototype preview with fictional sample listings.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+<script src="assets/js/preview.js"></script></body></html>

@@ -189,7 +189,7 @@ def shell(page, title, desc, main_html, active, bar=BAR_NOTICE, main_cls='flex-1
           <p class="font-label text-label-sm uppercase tracking-widest text-charcoal pt-2">Bengaluru</p>
         </div>
         <div class="flex flex-wrap gap-x-8 gap-y-3 items-start">
-          <a href="mailto:hello@snehandco.com" class="font-body text-body-sm text-charcoal hover:underline" data-cta="footer-email">hello@snehandco.com</a>
+          <a href="mailto:hellosnehandco@gmail.com" class="font-body text-body-sm text-charcoal hover:underline" data-cta="footer-email">hellosnehandco@gmail.com</a>
           <a href="https://www.instagram.com/sneh_co" target="_blank" rel="noopener" class="font-body text-body-sm text-charcoal hover:underline" data-cta="instagram">instagram.com/sneh_co</a>
           <a href="privacy.html" class="font-body text-body-sm text-charcoal underline">Privacy &amp; DPDP Notice</a>
         </div>
@@ -603,7 +603,7 @@ def page_privacy():
     <div class="flex flex-wrap gap-6 pt-2 text-body-sm font-body text-muted">
       <span><strong class="text-charcoal font-medium">Data Fiduciary:</strong> Sneh &amp; Co., Bengaluru</span>
       <span><strong class="text-charcoal font-medium">Last updated:</strong> December 2026</span>
-      <span><strong class="text-charcoal font-medium">Grievance contact:</strong> hello@snehandco.com</span>
+      <span><strong class="text-charcoal font-medium">Grievance contact:</strong> hellosnehandco@gmail.com</span>
     </div>
   </header>
   <section class="{sec}"><span class="{lab}">01 / WHAT WE COLLECT</span><h2 class="{h}">Only what you choose to share.</h2>
@@ -615,7 +615,7 @@ def page_privacy():
     <p class="{p}">We use your contact details only to send pre-launch development updates, community polls and fit-testing invitations when samples exist. We only contact you after you tick the consent box, and you can withdraw consent at any time using the unsubscribe link in any message or by writing to us. We never sell or rent your data.</p>
     <p class="{p}"><strong>Service providers:</strong> Brevo (email list management), Netlify (website hosting and storage of anonymous poll and survey answers) and Google (analytics). These providers may process data on servers outside India.</p></section>
   <section class="{sec}"><span class="{lab}">03 / YOUR RIGHTS</span><h2 class="{h}">Under India's Digital Personal Data Protection (DPDP) Act.</h2>
-    <p class="{p}">You have the right to access the data we hold about you, to ask for correction or erasure, to withdraw your consent at any time, and to seek grievance redressal by writing to hello@snehandco.com. We aim to reply within 30 days.</p></section>
+    <p class="{p}">You have the right to access the data we hold about you, to ask for correction or erasure, to withdraw your consent at any time, and to seek grievance redressal by writing to hellosnehandco@gmail.com. We aim to reply within 30 days.</p></section>
   <section class="{sec}"><span class="{lab}">04 / STORAGE AND RETENTION</span><h2 class="{h}">Kept only as long as needed.</h2>
     <p class="{p}">Your contact details are kept while you remain on the Founding List, or until you ask us to delete them. Anonymous poll and survey answers cannot be traced back to a person, so they are kept as aggregate research data. This site is not directed at children, and we do not knowingly collect children's data.</p></section>
   <section class="flex flex-col gap-3"><span class="{lab}">05 / CHANGES</span><h2 class="{h}">If this notice changes.</h2>

@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard — Sneh &amp; Co.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#344635',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4B5E4B',
+        'on-primary-container': '#F6FFF1',
+        'secondary': '#506351',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E5CE',
+        'on-secondary-container': '#233525',
+        'tertiary': '#633435',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#4E2325',
+        'dusty-rose': '#B57A7A',
+        'background': '#FFF8F4',
+        'on-background': '#201B13',
+        'surface': '#FFF8F4',
+        'surface-dim': '#E4D8CC',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEF2E5',
+        'surface-container': '#F8ECE0',
+        'surface-container-high': '#F2E6DA',
+        'surface-container-highest': '#EDE1D4',
+        'on-surface': '#201B13',
+        'surface-variant': '#E0E4DB',
+        'on-surface-variant': '#434842',
+        'outline': '#747871',
+        'outline-variant': '#C3C8C0',
+        'inverse-surface': '#362F27',
+        'inverse-on-surface': '#FBEFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E4',
+        'on-success-container': '#163B22',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#4A2E00',
+        'info': '#2B5B7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCEEF8',
+        'on-info-container': '#14344A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script><meta name="robots" content="noindex"/></head>
+<body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Portal Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-xs sm:gap-gutter-md">
+        <a href="catalogue.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change min-w-0">
+          <span class="material-symbols-outlined text-title-sm shrink-0" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Back to Marketplace</span>
+          <span class="sm:hidden" data-design-text-token="label-md">Shop</span>
+        </a>
+
+        <a href="#top" class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-8 w-8 sm:h-10 sm:w-10 object-contain mix-blend-multiply">
+          <div class="flex flex-col items-start">
+            <span class="font-headline text-title-lg text-on-surface tracking-tight leading-none" data-design-text-token="title-lg">Sneh &amp; Co.</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase" data-design-text-token="label-sm">Sneh Again</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="hidden md:inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low border border-outline-variant px-3 py-1 font-label text-label-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm">Ananya Rao · Indiranagar</span>
+          </span>
+          <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-2.5 sm:px-3 py-1 font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="hidden sm:inline">Seller Portal</span>
+            <span class="sm:hidden">Seller</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1320px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Intro & Primary CTA -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span class="font-label text-label-sm text-secondary uppercase tracking-widest" data-design-text-token="label-sm">Seller Workspace · Bengaluru Pilot</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance" data-design-text-token="display-md">Welcome back, Ananya</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Keep your garments safely at home until a family orders them. All new submissions are personally reviewed before going live.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low border border-outline-variant px-3 py-2 font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+            Daily quota: 2 of 5 used
+          </span>
+          <a href="submit-listing.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add_circle_outline</span>
+            <span data-design-text-token="label-lg">Submit a Garment</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Glanceable Metrics -->
+      <section aria-label="Seller summary metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Approved &amp; Live</span>
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+          </div>
+          <p class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">3</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Visible in Sneh Again</p>
+        </article>
+
+        <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pending Review</span>
+            <span class="material-symbols-outlined text-title-md text-warning" aria-hidden="true">hourglass_top</span>
+          </div>
+          <p class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">2</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Typically 24–48 hrs</p>
+        </article>
+
+        <article class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Action Needed</span>
+            <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">notifications_active</span>
+          </div>
+          <p class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">2</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 order · 1 info request</p>
+        </article>
+
+        <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Settled Earnings</span>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <p class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹4,250</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">3 garments sold via UPI</p>
+        </article>
+      </section>
+
+      <!-- Urgent Seller-Retained Order Reconfirmation Banner -->
+      <section id="reconfirm-banner" aria-label="Order reconfirmation required" class="rounded-lg border border-outline-variant bg-warning-container p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <img src="images/image_1.png" alt="Fabindia Sage Cotton Kurta" class="w-16 h-20 object-cover rounded-md border border-outline-variant shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-lowest text-on-warning-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">
+                Reconfirm within 24 hrs
+              </span>
+              <span class="font-mono text-mono-sm text-on-warning-container tabular-nums" data-design-text-token="mono-sm">ORDER #SA-2048</span>
+            </div>
+            <h2 class="font-title text-title-md text-on-warning-container" data-design-text-token="title-md">
+              A buyer in Koramangala ordered your Fabindia Sage Cotton Kurta (₹850)
+            </h2>
+            <p class="font-body text-body-sm text-on-warning-container text-balance" data-design-text-token="body-sm">
+              Please confirm the garment is freshly laundered, undamaged, and ready for doorstep pickup tomorrow between 10 AM and 1 PM.
+            </p>
+          </div>
+        </div>
+
+        <div id="reconfirm-actions" class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button type="button" onclick="handleReconfirm(true)" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">check</span>
+            <span data-design-text-token="label-md">Confirm Availability</span>
+          </button>
+          <button type="button" onclick="handleReconfirm(false)" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-2.5 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Mark Unavailable</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Listings Section with Status Filter Tabs -->
+      <section aria-label="Your submitted garments" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Your Garment Submissions</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Track approval status, founder feedback, and live marketplace pricing.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div role="tablist" aria-label="Filter listings by status" class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" onclick="filterListings(&#39;all&#39;, this)" class="filter-tab rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change">
+              All (7)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="pending" onclick="filterListings(&#39;pending&#39;, this)" class="filter-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+              Pending Review (2)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="info" onclick="filterListings(&#39;info&#39;, this)" class="filter-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+              More Info Needed (1)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="approved" onclick="filterListings(&#39;approved&#39;, this)" class="filter-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+              Approved &amp; Live (3)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="rejected" onclick="filterListings(&#39;rejected&#39;, this)" class="filter-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+              Rejected (1)
+            </button>
+          </div>
+        </div>
+
+        <!-- Listing Cards Stack -->
+        <div id="listings-container" class="flex flex-col gap-gutter-md">
+
+          <!-- Item 1: More Info Needed -->
+          <article data-status="info" class="listing-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="images/image_2.png" alt="Soft Blush Nursing-Friendly Midi Dress" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-warning-container text-on-warning-container px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">
+                      More Information Required
+                    </span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#SNH-1094</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Blush Nursing-Friendly Cotton Midi Dress</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Sneh Everyday · Maternity &amp; Nursing · Size M · Like New · Submitted 22 Dec
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between md:justify-end gap-gutter-lg shrink-0">
+                <div class="text-left md:text-right">
+                  <p class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹1,150</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Est. payout ₹920</p>
+                </div>
+                <a href="submit-listing.html" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md">Update Listing</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-sm text-warning mt-0.5 shrink-0" aria-hidden="true">chat_bubble_outline</span>
+              <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                <strong>Reviewer note:</strong> Please upload one clear photo of the inner brand &amp; size tag and confirm whether both nursing side-zips glide smoothly.
+              </p>
+            </div>
+          </article>
+
+          <!-- Item 2: Pending Review -->
+          <article data-status="pending" class="listing-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <img src="images/image_3.png" alt="Organic Cotton Mustard Baby Romper" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-warning-container text-on-warning-container px-3 py-1 font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pending Review</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#SNH-1102</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Organic Cotton Mustard Baby Romper</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Sneh Little · 6–12 months · Ed-a-Mamma · Like New · Submitted today
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-gutter-lg shrink-0">
+              <div class="text-left md:text-right">
+                <p class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹480</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Est. payout ₹384</p>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Private until approved</span>
+            </div>
+          </article>
+
+          <!-- Item 3: Pending Review -->
+          <article data-status="pending" class="listing-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <img src="images/image_4.png" alt="Oatmeal Linen Two-Piece Co-ord Set" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-warning-container text-on-warning-container px-3 py-1 font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pending Review</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#SNH-1101</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Oatmeal Linen Two-Piece Co-ord Set</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Sneh Everyday · Co-ord Sets · Size S · Nicely Maintained · Submitted today
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-gutter-lg shrink-0">
+              <div class="text-left md:text-right">
+                <p class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹1,350</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Est. payout ₹1,080</p>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Private until approved</span>
+            </div>
+          </article>
+
+          <!-- Item 4: Approved & Live -->
+          <article data-status="approved" class="listing-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <img src="images/image_1.png" alt="Handloom Sage Cotton Kurta" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-3 py-1 font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Approved &amp; Published</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-warning-container text-on-warning-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">
+                    Order awaiting confirmation
+                  </span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fabindia Handloom Sage Cotton Kurta</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Sneh Everyday · Kurtas &amp; Ethnic · Size M · Like New · 14 saves
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-gutter-lg shrink-0">
+              <div class="text-left md:text-right">
+                <p class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹850</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Est. payout ₹680</p>
+              </div>
+              <a href="product.html" class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">
+                View Live
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 5: Approved & Live -->
+          <article data-status="approved" class="listing-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <img src="images/image_5.png" alt="Floral Block-Print Cotton Dress" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-3 py-1 font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Approved &amp; Published</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#SNH-1076</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Floral Block-Print Cotton Sundress</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Sneh Little · 4–6 years · Unbranded (Boutique) · Like New · 9 saves
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-gutter-lg shrink-0">
+              <div class="text-left md:text-right">
+                <p class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹550</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Est. payout ₹440</p>
+              </div>
+              <a href="product.html" class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">
+                View Live
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 6: Approved & Live -->
+          <article data-status="approved" class="listing-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <img src="images/image_6.png" alt="Ivory Pintuck Cotton Peplum Top" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-3 py-1 font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Approved &amp; Published</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#SNH-1061</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ivory Pintuck Cotton Peplum Top</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Sneh Everyday · Tops &amp; Shirts · Size M · Nicely Maintained · 6 saves
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-gutter-lg shrink-0">
+              <div class="text-left md:text-right">
+                <p class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹620</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Est. payout ₹496</p>
+              </div>
+              <a href="product.html" class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-2 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">
+                View Live
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 7: Rejected -->
+          <article data-status="rejected" class="listing-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="images/image_7.png" alt="Printed Cotton Maternity Tunic" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0 opacity-75">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-error-container text-on-error-container px-3 py-1 font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Rejected</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#SNH-1049</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Terracotta Printed Cotton Maternity Tunic</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Sneh Everyday · Maternity Wear · Size L · Submitted 18 Dec
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-gutter-sm shrink-0">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Not published</span>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-error-container p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-sm text-on-error-container mt-0.5 shrink-0" aria-hidden="true">info</span>
+              <p class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">
+                <strong>Reviewer note:</strong> Visible pilling and colour fade along the underarms and neckline exceed our Gently Used threshold for public listing.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Recent Payouts & Pickup Schedule -->
+      <section aria-label="Recent payouts and pickups" class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Pickups &amp; UPI Settlements</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Payouts settle to your verified UPI ID within 48 hours of buyer delivery.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">UPI: ananya.rao@okhdfcbank</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant">
+                <th class="py-2.5 pr-4 font-label text-label-md text-on-surface-variant">Order ID</th>
+                <th class="py-2.5 pr-4 font-label text-label-md text-on-surface-variant">Garment</th>
+                <th class="py-2.5 pr-4 font-label text-label-md text-on-surface-variant">Pickup &amp; Delivery</th>
+                <th class="py-2.5 pr-4 font-label text-label-md text-on-surface-variant">Settlement</th>
+                <th class="py-2.5 text-right font-label text-label-md text-on-surface-variant">Net Payout</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+              <tr>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-on-surface tabular-nums">#SA-2019</td>
+                <td class="py-3 pr-4 text-on-surface">Chanderi Festive Kurta Set (6–8 yrs)</td>
+                <td class="py-3 pr-4 text-on-surface-variant">Delivered · 19 Dec</td>
+                <td class="py-3 pr-4"><span class="inline-flex rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm">Settled via UPI</span></td>
+                <td class="py-3 text-right font-title text-title-sm text-on-surface tabular-nums">₹1,450</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-on-surface tabular-nums">#SA-1984</td>
+                <td class="py-3 pr-4 text-on-surface">Indigo Mulmul Wrap Dress (Size M)</td>
+                <td class="py-3 pr-4 text-on-surface-variant">Delivered · 11 Dec</td>
+                <td class="py-3 pr-4"><span class="inline-flex rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm">Settled via UPI</span></td>
+                <td class="py-3 text-right font-title text-title-sm text-on-surface tabular-nums">₹1,680</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-on-surface tabular-nums">#SA-1940</td>
+                <td class="py-3 pr-4 text-on-surface">Organic Muslin Baby Sleepsuit (0–3m)</td>
+                <td class="py-3 pr-4 text-on-surface-variant">Delivered · 02 Dec</td>
+                <td class="py-3 pr-4"><span class="inline-flex rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm">Settled via UPI</span></td>
+                <td class="py-3 text-right font-title text-title-sm text-on-surface tabular-nums">₹1,120</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function filterListings(status, btn) {
+      document.querySelectorAll('.filter-tab').forEach(function (el) {
+        el.setAttribute('aria-selected', 'false');
+        el.className = 'filter-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'filter-tab rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change';
+
+      document.querySelectorAll('.listing-card').forEach(function (card) {
+        if (status === 'all' || card.getAttribute('data-status') === status) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function handleReconfirm(confirmed) {
+      var banner = document.getElementById('reconfirm-banner');
+      var actions = document.getElementById('reconfirm-actions');
+      if (confirmed) {
+        banner.className = 'rounded-lg border border-outline-variant bg-success-container p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md';
+        actions.innerHTML = '<span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-lowest text-on-success-container px-4 py-2 font-label text-label-md"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">verified</span><span>Pickup confirmed · Tomorrow 10 AM – 1 PM</span></span>';
+      } else {
+        banner.className = 'rounded-lg border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md';
+        actions.innerHTML = '<span class="inline-flex items-center gap-gutter-xs rounded-full bg-error-container text-on-error-container px-4 py-2 font-label text-label-md"><span>Marked unavailable · Buyer refunded</span></span>';
+      }
+    }
+  </script>
+
+
+<script src="assets/js/preview.js"></script></body></html>

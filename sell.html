@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Registration &amp; Onboarding — Sneh &amp; Co.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#344635',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4B5E4B',
+        'on-primary-container': '#F6FFF1',
+        'secondary': '#506351',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E5CE',
+        'on-secondary-container': '#233525',
+        'tertiary': '#633435',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#4E2325',
+        'dusty-rose': '#B57A7A',
+        'background': '#FFF8F4',
+        'on-background': '#201B13',
+        'surface': '#FFF8F4',
+        'surface-dim': '#E4D8CC',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEF2E5',
+        'surface-container': '#F8ECE0',
+        'surface-container-high': '#F2E6DA',
+        'surface-container-highest': '#EDE1D4',
+        'on-surface': '#201B13',
+        'surface-variant': '#E0E4DB',
+        'on-surface-variant': '#434842',
+        'outline': '#747871',
+        'outline-variant': '#C3C8C0',
+        'inverse-surface': '#362F27',
+        'inverse-on-surface': '#FBEFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E4',
+        'on-success-container': '#163B22',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#4A2E00',
+        'info': '#2B5B7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCEEF8',
+        'on-info-container': '#14344A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script><meta name="robots" content="noindex"/></head>
+<body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Task Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <a href="catalogue.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+          <span>Back to Marketplace</span>
+        </a>
+
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-10 w-10 object-contain mix-blend-multiply">
+          <div class="flex flex-col items-start">
+            <span class="font-headline text-title-lg text-on-surface tracking-tight leading-none">Sneh &amp; Co.</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase">Sneh Again</span>
+          </div>
+        </a>
+
+        <span class="hidden sm:inline-flex items-center gap-1 rounded-full bg-surface-container-low border border-outline-variant px-3 py-1 font-label text-label-sm text-on-surface-variant">
+          Bengaluru Pilot
+        </span>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1320px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl">
+
+      <!-- Onboarding Intro Banner -->
+      <section class="rounded-xl border border-outline-variant bg-surface-container-low p-gutter-lg lg:p-gutter-xl mb-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <div class="inline-flex items-center gap-1.5 self-start rounded-full bg-secondary-container text-on-secondary-container px-3 py-1">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-sm">Seller Onboarding · Approval-First Marketplace</span>
+          </div>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance">
+            Give your clothes another story.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            List quality pre-loved clothing with Sneh &amp; Co. Every submission is reviewed before it appears in our marketplace.
+          </p>
+        </div>
+        <div class="lg:col-span-4 rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-primary uppercase tracking-wider">Pilot Seller Limits</span>
+          <ul class="font-body text-body-sm text-on-surface-variant flex flex-col gap-1">
+            <li>• Up to <strong>10 active published listings</strong></li>
+            <li>• Up to <strong>5 new submissions per day</strong></li>
+            <li>• <strong>30-day</strong> listing validity (renewable)</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Seller Registration Form -->
+        <section class="lg:col-span-6 rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:p-gutter-xl">
+          <div class="pb-gutter-md mb-gutter-lg border-b border-outline-variant">
+            <h2 class="font-headline text-headline-md text-on-surface">Create your seller account</h2>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">
+              Verify your contact details so our team can coordinate listing reviews and orders.
+            </p>
+          </div>
+
+          <form id="seller-reg-form" class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full name</span>
+              <input type="text" required placeholder="e.g. Meera Krishnan" class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Email address</span>
+                <input type="email" required placeholder="meera@example.com" class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Mobile number</span>
+                <div class="flex gap-gutter-xs">
+                  <input type="tel" required placeholder="+91 98450 00000" class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  <button id="send-otp-btn" type="button" class="shrink-0 rounded border border-primary bg-surface-container-low px-3 py-2 font-label text-label-sm text-primary hover:bg-secondary-container transition-colors duration-state-change">
+                    Send OTP
+                  </button>
+                </div>
+              </label>
+            </div>
+
+            <!-- Simulated OTP Verification Box -->
+            <div id="otp-box" hidden class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Verify Mobile OTP (Simulated Demo)</span>
+                <span id="otp-status" class="font-label text-label-sm text-warning">Pending verification</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <input id="otp-input" type="text" maxlength="6" placeholder="Enter 482910" class="w-40 rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-mono-sm text-on-surface tabular-nums">
+                <button id="verify-otp-btn" type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">
+                  Verify Contact
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Prototype note: OTP verification is simulated here; production enforces server-side verification.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">City</span>
+                <select class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Bengaluru" selected>Bengaluru (Pilot Market)</option>
+                  <option value="Other">Other Indian City (Waitlist)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">PIN code</span>
+                <input type="text" required maxlength="6" placeholder="560038" class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Password</span>
+              <input type="password" required placeholder="Minimum 8 characters" class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <!-- Mandatory Seller Agreement Checkbox -->
+            <label class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md flex items-center gap-gutter-sm cursor-pointer mt-gutter-xs">
+              <input id="seller-agreement-cb" type="checkbox" required class="rounded border-outline-variant text-primary focus:ring-primary shrink-0">
+              <span class="font-body text-body-sm text-on-surface">
+                I have read the Sneh &amp; Co. seller guidelines, understand that every listing requires admin approval before publication, and agree to keep listed garments available at home until an order is placed.
+              </span>
+            </label>
+
+            <button id="complete-onboarding-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-primary text-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change mt-gutter-xs">
+              <span data-design-text-token="label-lg">Complete Registration &amp; Start Listing</span>
+            </button>
+
+            <div id="onboarding-success" hidden class="rounded-lg bg-success-container text-on-success-container p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-1">
+                <p class="font-title text-title-sm">Seller account registered (Demo State)</p>
+                <p class="font-body text-body-sm">You are ready to submit your first pre-loved garment for review.</p>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column: How Seller-Retained Listing Works -->
+        <aside class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Before you submit your first garment</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col gap-1">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">checkroom</span>
+                <h3 class="font-title text-title-sm text-on-surface">What is accepted</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Pre-loved women&#39;s clothing (including maternity &amp; nursing) and children&#39;s clothing (0–12 years). All brands welcome, including unbranded. No toys, shoes, or gear.
+                </p>
+              </div>
+
+              <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col gap-1">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">fact_check</span>
+                <h3 class="font-title text-title-sm text-on-surface">Approval-first review</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Every submission enters Pending Review. Sneh &amp; Co. personally reviews your actual photos and disclosures before publication.
+                </p>
+              </div>
+
+              <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col gap-1">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">home</span>
+                <h3 class="font-title text-title-sm text-on-surface">You keep your garments</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance">
+                  We do not warehouse inventory. Keep your clean, dry garment safely at home while your listing is active.
+                </p>
+              </div>
+
+              <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col gap-1">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">local_shipping</span>
+                <h3 class="font-title text-title-sm text-on-surface">Orders, dispatch &amp; payouts</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  When an order arrives, reconfirm availability, dispatch within the deadline, and receive your settlement after the complaint window.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-outline-variant bg-surface-container p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-tertiary shrink-0 mt-0.5" aria-hidden="true">gavel</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-sm text-on-surface">Disputes &amp; condition honesty</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Disclosing all wear, stains, or loose trims up front protects both you and the buyer. Undisclosed defects may result in buyer disputes and refund deductions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var sendOtpBtn = document.getElementById('send-otp-btn');
+      var otpBox = document.getElementById('otp-box');
+      var verifyOtpBtn = document.getElementById('verify-otp-btn');
+      var otpStatus = document.getElementById('otp-status');
+      var form = document.getElementById('seller-reg-form');
+      var successBox = document.getElementById('onboarding-success');
+
+      if (sendOtpBtn && otpBox) {
+        sendOtpBtn.addEventListener('click', function () {
+          otpBox.removeAttribute('hidden');
+        });
+      }
+      if (verifyOtpBtn && otpStatus) {
+        verifyOtpBtn.addEventListener('click', function () {
+          otpStatus.textContent = 'Verified (Demo)';
+          otpStatus.className = 'font-label text-label-sm text-success';
+        });
+      }
+      if (form && successBox) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          successBox.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+<script src="assets/js/preview.js"></script></body></html>

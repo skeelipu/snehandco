@@ -1,351 +1,593 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sneh &amp; Co. — Wear. Grow. Rewear.</title>
-  <meta name="description" content="Sneh &amp; Co. is a pre-launch Indian family clothing brand from Bengaluru. Thoughtful everyday clothing for adults, comfortable kidswear and a concept for exchanging outgrown clothes. Built in public.">
-  <link rel="canonical" href="https://snehandco.com/">
-  <meta name="theme-color" content="#F8F5EF">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sneh &amp; Co.">
-  <meta property="og:title" content="Sneh &amp; Co. — Wear. Grow. Rewear.">
-  <meta property="og:description" content="Sneh &amp; Co. is a pre-launch Indian family clothing brand from Bengaluru. Thoughtful everyday clothing for adults, comfortable kidswear and a concept for exchanging outgrown clothes. Built in public.">
-  <meta property="og:url" content="https://snehandco.com/">
-  <meta property="og:image" content="https://snehandco.com/assets/logo.png">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
-</head>
-<body class="bg-ivory text-charcoal font-body antialiased selection:bg-beige" data-page="index.html">
-  <div id="progress" class="md:hidden fixed top-0 left-0 h-0.5 bg-terracotta z-40" style="width:0" aria-hidden="true"></div>
-  <div class="min-h-screen flex flex-col">
-    <div class="bg-beige border-b border-hairline px-8 py-2.5 text-center"><p class="font-body text-body-sm text-charcoal">Pre-launch. First edition in development, shaped in public with our community.</p></div>
-    <header class="bg-ivory border-b border-hairline sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-        <a href="index.html" class="shrink-0 flex items-center" aria-label="Sneh &amp; Co. Home"><img src="assets/logo-crop.png" width="420" height="351" alt="Sneh &amp; Co." class="h-14 w-auto object-contain mix-blend-multiply"></a>
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary"><a href="index.html" class="font-label text-label-md uppercase tracking-widest text-charcoal border-b border-terracotta pb-1" aria-current="page">Home</a><a href="sneh-everyday.html" class="font-label text-label-md uppercase tracking-widest text-muted hover:text-charcoal pb-1 transition-colors duration-state-change">Sneh Everyday</a><a href="sneh-little.html" class="font-label text-label-md uppercase tracking-widest text-muted hover:text-charcoal pb-1 transition-colors duration-state-change">Sneh Little</a><a href="sneh-rewear.html" class="font-label text-label-md uppercase tracking-widest text-muted hover:text-charcoal pb-1 transition-colors duration-state-change">Sneh Rewear</a><a href="our-story.html" class="font-label text-label-md uppercase tracking-widest text-muted hover:text-charcoal pb-1 transition-colors duration-state-change">Our Story</a><a href="journal.html" class="font-label text-label-md uppercase tracking-widest text-muted hover:text-charcoal pb-1 transition-colors duration-state-change">Journal</a></nav>
-        <div class="flex items-center gap-3">
-          <a href="join.html" class="hidden sm:inline-block bg-terracotta text-on-terracotta px-5 py-3 rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change shrink-0" data-cta="header-join">Be Part of Our Journey</a>
-          <button id="menu-btn" type="button" class="lg:hidden p-2 -mr-2 text-charcoal" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path id="menu-ico" d="M3 7h18M3 12h18M3 17h18"/></svg>
+  <title>Sneh &amp; Co. — Sneh Again | Pre-loved Clothing for Women &amp; Children</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#344635',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4B5E4B',
+        'on-primary-container': '#F6FFF1',
+        'secondary': '#506351',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E5CE',
+        'on-secondary-container': '#233525',
+        'tertiary': '#633435',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#4E2325',
+        'dusty-rose': '#B57A7A',
+        'background': '#FFF8F4',
+        'on-background': '#201B13',
+        'surface': '#FFF8F4',
+        'surface-dim': '#E4D8CC',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEF2E5',
+        'surface-container': '#F8ECE0',
+        'surface-container-high': '#F2E6DA',
+        'surface-container-highest': '#EDE1D4',
+        'on-surface': '#201B13',
+        'surface-variant': '#E0E4DB',
+        'on-surface-variant': '#434842',
+        'outline': '#747871',
+        'outline-variant': '#C3C8C0',
+        'inverse-surface': '#362F27',
+        'inverse-on-surface': '#FBEFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E4',
+        'on-success-container': '#163B22',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#4A2E00',
+        'info': '#2B5B7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCEEF8',
+        'on-info-container': '#14344A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script></head>
+<body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Announcement Strip -->
+    <div class="bg-primary text-on-primary px-gutter-md py-2 text-center">
+      <p class="font-label text-label-sm tracking-wide truncate">
+        Sneh Again · Bengaluru Pilot · Every listing personally reviewed before publication
+      </p>
+    </div>
+
+    <!-- Storefront Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Mobile Menu Trigger & Left Desktop Nav -->
+        <div class="flex items-center gap-gutter-lg flex-1">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Primary categories" class="hidden lg:flex items-center gap-gutter-lg">
+            <a href="#sneh-everyday" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sneh Everyday</a>
+            <a href="#sneh-little" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sneh Little</a>
+            <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
+            <a href="#sell-with-sneh" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Sell with Sneh</a>
+          </nav>
+        </div>
+
+        <!-- Centered Brand Logo & Wordmark -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-11 w-11 object-contain mix-blend-multiply">
+          <div class="flex flex-col items-start">
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none">Sneh &amp; Co.</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase">Sneh Again</span>
+          </div>
+        </a>
+
+        <!-- Right Utility Actions -->
+        <div class="flex items-center justify-end gap-gutter-sm lg:gap-gutter-md flex-1">
+          <a href="#trust-standards" class="hidden xl:inline-block font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Listing Standards</a>
+          <a href="#sell-with-sneh" class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">person_outline</span>
+            <span>Sign In</span>
+          </a>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Saved garments" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface transition-colors duration-state-change hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Shopping bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface transition-colors duration-state-change hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
           </button>
         </div>
       </div>
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline bg-ivory px-5 pb-6">
-        <a href="index.html" class="block py-3 border-b border-hairline font-label text-label-md uppercase tracking-widest text-charcoal">Home</a><a href="sneh-everyday.html" class="block py-3 border-b border-hairline font-label text-label-md uppercase tracking-widest text-muted">Sneh Everyday</a><a href="sneh-little.html" class="block py-3 border-b border-hairline font-label text-label-md uppercase tracking-widest text-muted">Sneh Little</a><a href="sneh-rewear.html" class="block py-3 border-b border-hairline font-label text-label-md uppercase tracking-widest text-muted">Sneh Rewear</a><a href="our-story.html" class="block py-3 border-b border-hairline font-label text-label-md uppercase tracking-widest text-muted">Our Story</a><a href="journal.html" class="block py-3 border-b border-hairline font-label text-label-md uppercase tracking-widest text-muted">Journal</a>
-        <a href="join.html" class="mt-5 inline-block bg-terracotta text-on-terracotta px-5 py-3 rounded-sm font-label text-label-md uppercase tracking-widest" data-cta="menu-join">Be Part of Our Journey</a>
+
+      <!-- Mobile Drawer Nav -->
+      <div id="mobile-nav" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm">
+          <a href="#sneh-everyday" class="font-label text-label-lg text-on-surface py-1.5">Sneh Everyday</a>
+          <a href="#sneh-little" class="font-label text-label-lg text-on-surface py-1.5">Sneh Little</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant py-1.5">How It Works</a>
+          <a href="#sell-with-sneh" class="font-label text-label-lg text-on-surface-variant py-1.5">Sell with Sneh</a>
+          <a href="#trust-standards" class="font-label text-label-lg text-on-surface-variant py-1.5">Listing Standards</a>
+        </nav>
       </div>
     </header>
 
-    <div class="flex-1 flex">
-      <aside class="hidden md:flex flex-col items-end w-16 border-r border-hairline bg-ivory py-12 pr-2 select-none shrink-0" aria-hidden="true">
-        <div id="ruler" class="sticky top-28 flex flex-col items-end gap-8 w-full"></div>
-      </aside>
-      <main id="main" class="flex-1">
-<section class="max-w-7xl mx-auto px-8 lg:px-14 pt-14 pb-20 border-b border-hairline">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div class="lg:col-span-5 flex flex-col gap-6 pt-4">
-              <span class="font-label text-label-md uppercase tracking-widest text-muted">01 / WEAR. GROW. REWEAR.</span>
-              <h1 class="font-display text-display-xl text-charcoal text-balance">
-                Wear.<br>Grow.<br>Rewear.
-              </h1>
-              <p class="font-body text-body-md text-charcoal max-w-prose text-pretty">
-                Thoughtful clothing for everyday family life. Everyday essentials for adults. Comfortable clothing for little ones. And a thoughtful way to give eligible outgrown kidswear another life.
-              </p>
-              <div class="flex flex-wrap items-center gap-6 pt-2">
-                <a href="#join-home" class="bg-terracotta text-on-terracotta px-6 py-3.5 rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
-                  <span>Be Part of Our Journey</span>
-                </a>
-                <a href="#observations" class="inline-flex items-center gap-2 text-charcoal border-b border-charcoal pb-1 font-label text-label-md uppercase tracking-widest hover:border-terracotta transition-colors duration-state-change">
-                  <span>Explore Our Vision</span>
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-                </a>
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section: Edge-Inset Rounded Media Frame -->
+      <section class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl pt-gutter-md lg:pt-gutter-lg pb-section">
+        <div class="rounded-xl border border-outline-variant bg-surface-container-low overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-5 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-xs self-start rounded-full bg-secondary-container text-on-secondary-container px-3 py-1">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                <span class="font-label text-label-sm">Loved once. Ready for another story.</span>
               </div>
-              <p class="font-annotation text-annotation text-muted pt-2">
-                — Built in public from Bengaluru.
-              </p>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">Good clothes deserve more than one story.</h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">Discover thoughtfully reviewed pre-loved clothing for women and little ones. Find something lovely, give something you love a new home.</p>
             </div>
 
-            <!-- Minimal Single Hero Visual -->
-            <div class="lg:col-span-7 flex flex-col gap-3">
-              <figure class="flex flex-col gap-2">
-                <img fetchpriority="high" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrClVgZd4w5Vc_Bu6qLKq-rUgd-eqneBIwVWXLx9_fohaHebiTmpDwmxV4Xc3ytrY8SF0ohLz5fbnEUivRAGajKwBFCX5oMLPliA7vRP71CKxoTdLmqibu6d68zw-Ofg-7DKc2n1tXHf4VX6Z4WreKmPiMB0FizRBkWlAn4W0A3wNw8TrER9dXE1EGsqRQDC6EdratbHtRvBf3K5erf4CmP2_tlkQs8PU64PXiDlChhUxaWw2mKbaVf3QUddFQ" alt="Indian family on terrace in morning light" class="w-full h-[460px] object-cover rounded-sm border border-hairline">
-                <div class="flex items-center justify-between gap-4">
-                  <figcaption class="font-label text-label-sm uppercase tracking-widest text-muted">Visual inspiration, not a Sneh &amp; Co. product</figcaption>
-                  <span class="font-annotation text-annotation text-muted">Morning light, Bengaluru</span>
-                </div>
-              </figure>
-            </div>
-          </div>
-        </section>
-<section id="observations" class="max-w-7xl mx-auto px-8 lg:px-14 py-20 border-b border-hairline">
-          <div class="flex flex-col gap-12">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline border-b border-hairline pb-8">
-              <span class="md:col-span-3 font-label text-label-md uppercase tracking-widest text-muted">01 / OBSERVATION</span>
-              <h2 class="md:col-span-9 font-headline text-headline-lg text-charcoal text-balance">Children outgrow clothes faster than they wear them out.</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline border-b border-hairline pb-8">
-              <span class="md:col-span-3 font-label text-label-md uppercase tracking-widest text-muted">02 / THE GAP</span>
-              <h2 class="md:col-span-9 font-headline text-headline-lg text-charcoal text-balance">Brands rarely ask parents first. We&#39;re asking.</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-              <span class="md:col-span-3 font-label text-label-md uppercase tracking-widest text-muted">03 / THE PROMISE</span>
-              <h2 class="md:col-span-9 font-headline text-headline-lg text-charcoal text-balance">We would rather listen before we make.</h2>
-            </div>
-          </div>
-        </section>
-<section class="max-w-7xl mx-auto px-8 lg:px-14 py-20 border-b border-hairline">
-          <div class="mb-10">
-            <span class="font-label text-label-md uppercase tracking-widest text-muted">02 / THREE PILLARS</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <!-- WEAR -->
-            <article class="bg-beige border border-dashed border-hairline p-8 rounded-sm flex flex-col justify-between gap-8 h-full">
-              <div class="flex flex-col gap-4">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-label text-label-md uppercase tracking-widest text-charcoal">WEAR</span>
-                  <span class="font-label text-label-sm uppercase tracking-widest border border-hairline bg-ivory px-2.5 py-1 text-charcoal">IN DEVELOPMENT</span>
-                </div>
-                <h3 class="font-headline text-headline-md text-charcoal">Sneh Everyday</h3>
-                <p class="font-body text-body-md text-charcoal text-pretty">Everyday, thoughtfully. Pieces to reach for on Monday, and still reach for on Friday.</p>
-              </div>
-              <a href="sneh-everyday.html" class="font-label text-label-md uppercase tracking-widest text-charcoal border-b border-charcoal self-start pb-0.5">Explore Sneh Everyday</a>
-            </article>
-
-            <!-- GROW -->
-            <article class="bg-beige border border-dashed border-hairline p-8 rounded-sm flex flex-col justify-between gap-8 h-full">
-              <div class="flex flex-col gap-4">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-label text-label-md uppercase tracking-widest text-charcoal">GROW</span>
-                  <span class="font-label text-label-sm uppercase tracking-widest border border-hairline bg-ivory px-2.5 py-1 text-charcoal">IN DEVELOPMENT</span>
-                </div>
-                <h3 class="font-headline text-headline-md text-charcoal">Sneh Little</h3>
-                <p class="font-body text-body-md text-charcoal text-pretty">Little clothes for big everyday adventures.</p>
-              </div>
-              <a href="sneh-little.html" class="font-label text-label-md uppercase tracking-widest text-charcoal border-b border-charcoal self-start pb-0.5">Explore Sneh Little</a>
-            </article>
-
-            <!-- REWEAR -->
-            <article class="bg-beige border border-dashed border-hairline p-8 rounded-sm flex flex-col justify-between gap-8 h-full">
-              <div class="flex flex-col gap-4">
-                <div class="flex flex-col items-start gap-2">
-                  <div class="flex items-center justify-between w-full gap-2">
-                    <span class="font-label text-label-md uppercase tracking-widest text-charcoal">REWEAR</span>
-                  </div>
-                  <span class="font-label text-label-sm uppercase tracking-widest border border-terracotta bg-ivory px-2.5 py-1 text-charcoal">CONCEPT UNDER RESEARCH. NOT ACTIVE.</span>
-                </div>
-                <h3 class="font-headline text-headline-md text-charcoal">Sneh Rewear</h3>
-                <p class="font-body text-body-md text-charcoal text-pretty">They outgrow it. Someone else can grow into it. Eligible kidswear could be exchanged for store credit. Terms will apply.</p>
-              </div>
-              <a href="sneh-rewear.html" class="font-label text-label-md uppercase tracking-widest text-charcoal border-b border-charcoal self-start pb-0.5">Read the concept</a>
-            </article>
-          </div>
-        </section>
-<section class="max-w-7xl mx-auto px-8 lg:px-14 py-20 border-b border-hairline">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div class="lg:col-span-5 flex flex-col gap-5">
-              <span class="font-label text-label-md uppercase tracking-widest text-muted">03 / THE GROWTH LIFECYCLE</span>
-              <h2 class="font-display text-display-lg text-charcoal text-balance">Every pencil mark on the doorframe tells the same story.</h2>
-              <figure class="flex flex-col gap-1.5 pt-2">
-                <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrCD7-tpZDHNo-gG2ceZnSNgZJ1oCzZdUbCGM411bQVlNLMVT6D9oQsL5aKgHx0BnPDU2BNN2HAJLAGWdUbqtLeM10gLl5dRJ4hnBup_61iU7r8F1kiX_3NPNAM4WEecafSP-4-VMp5JWSnLXpcTghAWYGEg8m1fk3aCG7VUTtQGVrsrO5uwrY12tMOXrWgkkgmpZeLyDOY_iQo0UjHtxx4Gqe-db-TtvjiuWBz-Iri9LiuDEL4o777g_vNjGLFJOAn4" alt="Mother hugging child beside a doorframe with multiple pencil height marks" class="w-full h-72 object-cover rounded-sm border border-hairline">
-                <div class="flex items-center justify-between gap-4">
-                  <figcaption class="font-label text-label-sm uppercase tracking-widest text-muted">Visual inspiration, not a Sneh &amp; Co. product</figcaption>
-                  <span class="font-annotation text-annotation text-muted">Pencil marks, year after year.</span>
-                </div>
-              </figure>
-            </div>
-            <div class="lg:col-span-7 border-l border-charcoal pl-8 flex flex-col gap-8">
-              <div class="relative">
-                <span class="w-4 h-px bg-charcoal absolute -left-8 top-3"></span>
-                <p class="font-body text-body-lg text-charcoal">1. The first wear. Soft, comfortable, ready for play.</p>
-              </div>
-              <div class="relative">
-                <span class="w-6 h-px bg-charcoal absolute -left-8 top-3"></span>
-                <p class="font-body text-body-lg text-charcoal">2. The growth spurt. The cuffs ride up, the sleeves run short.</p>
-              </div>
-              <div class="relative">
-                <span class="w-4 h-px bg-charcoal absolute -left-8 top-3"></span>
-                <p class="font-body text-body-lg text-charcoal">3. The outgrown. Still good. Too small.</p>
-              </div>
-              <div class="relative bg-beige border border-dashed border-hairline p-6 rounded-sm flex flex-col gap-3">
-                <span class="w-8 h-0.5 bg-terracotta absolute -left-8 top-8"></span>
-                <span class="font-label text-label-sm uppercase tracking-widest border border-terracotta bg-ivory px-2.5 py-1 text-charcoal self-start">CONCEPT UNDER RESEARCH. NOT ACTIVE.</span>
-                <p class="font-body text-body-lg text-charcoal">4. The second life. An idea we&#39;re exploring: exchange for store credit.</p>
-                <a href="sneh-rewear.html" class="font-label text-label-md uppercase tracking-widest text-charcoal border-b border-charcoal self-start pb-0.5">Read the Sneh Rewear concept</a>
-              </div>
-            </div>
-          </div>
-        </section>
-<section class="bg-beige border-b border-hairline">
-          <div class="max-w-7xl mx-auto px-8 lg:px-14 py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7 flex flex-col gap-4">
-              <span class="font-label text-label-md uppercase tracking-widest text-muted">04 / MATERIAL DIRECTION</span>
-              <h2 class="font-headline text-headline-lg text-charcoal">Thoughtful materials. Considered design.</h2>
-              <p class="font-body text-body-md text-charcoal max-w-prose text-pretty">
-                We&#39;re exploring a banana fibre and cotton blend as part of our fabric direction. We want to understand how material choice, construction and garment design come together to make comfortable, practical everyday clothing.
-              </p>
-            </div>
-            <div class="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
-              <span class="font-label text-label-sm uppercase tracking-widest border border-hairline bg-ivory px-3 py-1.5 text-charcoal">EXPLORING</span>
-              <span class="font-label text-label-sm uppercase tracking-widest border border-hairline bg-ivory px-3 py-1.5 text-charcoal">NOT YET VERIFIED</span>
-              <span class="font-label text-label-sm uppercase tracking-widest border border-hairline bg-ivory px-3 py-1.5 text-charcoal">NO SUPPLIER CHOSEN</span>
-            </div>
-          </div>
-        </section>
-<section class="max-w-7xl mx-auto px-8 lg:px-14 py-20 border-b border-hairline">
-          <div class="flex flex-col gap-10">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div class="flex flex-col gap-2">
-                <span class="font-label text-label-md uppercase tracking-widest text-muted">05 / PUBLIC WORKSHOP</span>
-                <h2 class="font-headline text-headline-lg text-charcoal">First edition in development.</h2>
-              </div>
-              <a href="journal.html" class="bg-charcoal text-on-charcoal px-6 py-3.5 rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-terracotta hover:text-on-terracotta transition-colors duration-state-change self-start">
-                <span>Cast Your Vote</span>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#catalogue-preview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-lg">Explore Pre-loved</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#sell-with-sneh" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                <span data-design-text-token="label-lg">Sell with Sneh</span>
               </a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div class="border-t border-hairline pt-4">
-                <span class="font-label text-label-md uppercase tracking-widest text-muted">01</span>
-                <p class="font-body text-body-md text-charcoal mt-2">Tell us what matters.</p>
-              </div>
-              <div class="border-t border-hairline pt-4">
-                <span class="font-label text-label-md uppercase tracking-widest text-muted">02</span>
-                <p class="font-body text-body-md text-charcoal mt-2">Vote on what we explore.</p>
-              </div>
-              <div class="border-t border-hairline pt-4">
-                <span class="font-label text-label-md uppercase tracking-widest text-muted">03</span>
-                <p class="font-body text-body-md text-charcoal mt-2">Watch decisions get made in public, recorded in our Decision Ledger.</p>
+          </div>
+
+          <!-- Right Lifestyle Photography -->
+          <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[500px] bg-surface-container">
+            <img src="images/image_1.png" alt="Mother and young child in warm morning light wearing breathable cotton everyday clothing" class="w-full h-full object-cover">
+            <!-- Round Typographic Approval Seal Motif -->
+            <div class="hidden sm:flex absolute bottom-gutter-lg right-gutter-lg w-28 h-28 rounded-full bg-surface-container-lowest border border-outline-variant items-center justify-center p-2 text-center">
+              <div class="w-full h-full rounded-full border border-dashed border-secondary flex flex-col items-center justify-center px-2">
+                <span class="font-label text-label-sm text-primary uppercase tracking-wider">Reviewed</span>
+                <span class="font-headline text-body-sm text-on-surface italic">by Sneh</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Bengaluru</span>
               </div>
             </div>
-            <div class="bg-surface-subtle border border-hairline px-6 py-4 rounded-sm">
-              <p class="font-label text-label-md uppercase tracking-widest text-charcoal tabular-nums">
-                0 garments made · 0 suppliers chosen · <span data-count="parentsVoted">0</span> parents have voted · <span data-count="questionsAnswered">0</span> questions answered
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Discovery: Two Large Visual Sections -->
+      <section class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl pb-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Two curated wardrobes, one shared care.</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs max-w-prose">
+              All brands welcome. Every garment is pre-loved and retained by its seller until ordered.
+            </p>
+          </div>
+          <span class="font-label text-label-md text-on-surface-variant">Clothing only · Women &amp; 0–12 Years</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Sneh Everyday -->
+          <article id="sneh-everyday" class="rounded-xl border border-outline-variant bg-surface-container-lowest overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+              <img src="images/image_2.png" alt="Woman in an understated olive-sage cotton kurta in a sunlit home veranda" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg lg:p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-primary uppercase tracking-wider">Sneh Everyday</span>
+                  <span class="rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-label-sm">Includes Maternity &amp; Nursing</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">Beautiful finds for everyday living.</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Thoughtfully cared-for kurtas, dresses, co-ord sets, tops, occasion wear, maternity and nursing-friendly pieces passed on by women and mothers.
+                </p>
+              </div>
+              <div class="pt-gutter-sm">
+                <a href="#catalogue-preview" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                  <span>Explore Women&#39;s Clothing</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sneh Little -->
+          <article id="sneh-little" class="rounded-xl border border-outline-variant bg-surface-container-lowest overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+              <img src="images/image_3.png" alt="Neatly hung pre-loved children&#39;s cotton dresses and rompers in warm cream and sage" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg lg:p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-tertiary uppercase tracking-wider">Sneh Little</span>
+                  <span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm">Newborn to 12 Years</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">Little clothes. Big memories. New beginnings.</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Rompers, onesies, cotton dresses, shirts, ethnic wear and everyday sets across nine age stages—each checked for button, snap and trim safety disclosures.
+                </p>
+              </div>
+              <div class="pt-gutter-sm">
+                <a href="#catalogue-preview" class="inline-flex items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-low text-on-surface px-gutter-lg py-3 font-label text-label-lg hover:border-primary transition-colors duration-state-change">
+                  <span>Explore Kidswear</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Sample Approved Catalogue Rail -->
+      <section id="catalogue-preview" class="bg-surface-container-low border-y border-outline-variant py-section">
+        <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Recently approved in Bengaluru</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+                Fictional sample listings demonstrating how approved garments appear with actual photos and disclosed condition.
               </p>
             </div>
+            <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Sample Demo Data</span>
           </div>
-        </section>
-<section class="max-w-7xl mx-auto px-8 lg:px-14 py-20 border-b border-hairline">
-  <div class="mb-10 flex flex-col gap-2"><span class="font-label text-label-md uppercase tracking-widest text-muted">06 / WHERE SHOULD WE START?</span>
-    <h2 class="font-headline text-headline-lg text-charcoal">Tell us what draws you here.</h2>
-    <p class="font-body text-body-sm text-muted">Pick any that interest you. Your tap is recorded anonymously.</p></div>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"><div data-card="home-interest:everyday" class="bg-ivory border border-hairline p-8 rounded-sm flex flex-col justify-between gap-6 data-[selected=true]:bg-beige data-[selected=true]:border-2 data-[selected=true]:border-terracotta">
-  <div><div class="flex items-center justify-between gap-2 mb-2"><h3 class="font-headline text-headline-md text-charcoal">Sneh Everyday</h3>
-    <span data-selected-tag hidden class="font-label text-label-sm uppercase tracking-widest bg-sage text-on-sage px-2 py-0.5">Noted</span></div>
-    <p class="font-body text-body-sm text-muted">Adult everyday essentials.</p></div>
-  <button type="button" class="vote-btn self-start px-5" data-poll="home-interest" data-option="everyday" data-label-done="Noted">I'm interested</button>
-</div><div data-card="home-interest:little" class="bg-ivory border border-hairline p-8 rounded-sm flex flex-col justify-between gap-6 data-[selected=true]:bg-beige data-[selected=true]:border-2 data-[selected=true]:border-terracotta">
-  <div><div class="flex items-center justify-between gap-2 mb-2"><h3 class="font-headline text-headline-md text-charcoal">Sneh Little</h3>
-    <span data-selected-tag hidden class="font-label text-label-sm uppercase tracking-widest bg-sage text-on-sage px-2 py-0.5">Noted</span></div>
-    <p class="font-body text-body-sm text-muted">Kidswear built for play and growth.</p></div>
-  <button type="button" class="vote-btn self-start px-5" data-poll="home-interest" data-option="little" data-label-done="Noted">I'm interested</button>
-</div><div data-card="home-interest:rewear" class="bg-ivory border border-hairline p-8 rounded-sm flex flex-col justify-between gap-6 data-[selected=true]:bg-beige data-[selected=true]:border-2 data-[selected=true]:border-terracotta">
-  <div><div class="flex items-center justify-between gap-2 mb-2"><h3 class="font-headline text-headline-md text-charcoal">Sneh Rewear (concept)</h3>
-    <span data-selected-tag hidden class="font-label text-label-sm uppercase tracking-widest bg-sage text-on-sage px-2 py-0.5">Noted</span></div>
-    <p class="font-body text-body-sm text-muted">Kidswear exchange for store credit.</p></div>
-  <button type="button" class="vote-btn self-start px-5" data-poll="home-interest" data-option="rewear" data-label-done="Noted">I'm interested</button>
-</div></div>
-</section>
-<section class="max-w-7xl mx-auto px-8 lg:px-14 py-20 border-b border-hairline">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div class="lg:col-span-4">
-              <span class="font-label text-label-md uppercase tracking-widest text-muted">07 / BUILDING IN PUBLIC</span>
-              <h2 class="font-headline text-headline-lg text-charcoal mt-2">Five knots along the thread.</h2>
-            </div>
-            <div class="lg:col-span-8 border-l border-hairline pl-8 flex flex-col gap-8">
-              <div class="relative flex items-center justify-between gap-4">
-                <span class="w-3.5 h-3.5 rounded-full bg-terracotta border border-terracotta absolute -left-10"></span>
-                <p class="font-body text-body-lg text-charcoal font-medium">Listening and parent research</p>
-                <span class="font-label text-label-sm uppercase tracking-widest bg-sage text-on-sage px-2.5 py-1 shrink-0">CURRENT FOCUS</span>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Sample Card 1 -->
+            <a href="product.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="aspect-[3/4] bg-surface-container overflow-hidden relative">
+                <img src="images/image_4.png" alt="Handloom Sage Cotton Kurta" class="w-full h-full object-cover">
               </div>
-              <div class="relative flex items-center">
-                <span class="w-3 h-3 rounded-full bg-ivory border border-charcoal absolute -left-10"></span>
-                <p class="font-body text-body-md text-muted">Narrowing the first category</p>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Listing Reviewed</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Size M</span>
+                  </header>
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Handloom Sage Cotton Kurta</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fabindia · Like New</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+                  <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹850</p>
+                  <span class="font-body text-body-sm text-on-surface-variant">Indiranagar</span>
+                </div>
               </div>
-              <div class="relative flex items-center">
-                <span class="w-3 h-3 rounded-full bg-ivory border border-charcoal absolute -left-10"></span>
-                <p class="font-body text-body-md text-muted">Exploring fabrics and mills</p>
+            </a>
+
+            <!-- Sample Card 2 -->
+            <a href="product.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="aspect-[3/4] bg-surface-container overflow-hidden relative">
+                <img src="images/image_5.png" alt="Dusty Rose Maternity Wrap Dress" class="w-full h-full object-cover">
               </div>
-              <div class="relative flex items-center">
-                <span class="w-3 h-3 rounded-full bg-ivory border border-charcoal absolute -left-10"></span>
-                <p class="font-body text-body-md text-muted">First patterns and wear tests</p>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Listing Reviewed</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Size L</span>
+                  </header>
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Dusty Rose Nursing Wrap Dress</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">MomToBe · Very Good</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+                  <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹1,150</p>
+                  <span class="font-body text-body-sm text-on-surface-variant">Koramangala</span>
+                </div>
               </div>
-              <div class="relative flex items-center">
-                <span class="w-3 h-3 rounded-full bg-ivory border border-charcoal absolute -left-10"></span>
-                <p class="font-body text-body-md text-muted">First small batch. Only when the questions are answered.</p>
+            </a>
+
+            <!-- Sample Card 3 -->
+            <a href="product.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="aspect-[3/4] bg-surface-container overflow-hidden relative">
+                <img src="images/image_6.png" alt="Oatmeal Striped Organic Cotton Romper" class="w-full h-full object-cover">
               </div>
-            </div>
-          </div>
-        </section>
-<section class="bg-beige border-b border-hairline">
-          <div class="max-w-4xl mx-auto px-8 py-24 text-center flex flex-col items-center gap-8">
-            <blockquote class="font-display text-display-lg text-charcoal italic text-balance">
-              &#34;In Sanskrit, Sneh means love and warmth. In textile language, it&#39;s the oil that softens. Both meanings, deliberately chosen.&#34;
-            </blockquote>
-            <a href="our-story.html" class="border border-charcoal bg-ivory text-charcoal px-6 py-3 rounded-sm font-label text-label-md uppercase tracking-widest hover:bg-charcoal hover:text-on-charcoal transition-colors duration-state-change">
-              <span>Read our story</span>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Listing Reviewed</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">6–12 mo</span>
+                  </header>
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Organic Cotton Romper</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ed-a-Mamma · Like New</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+                  <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹480</p>
+                  <span class="font-body text-body-sm text-on-surface-variant">Jayanagar</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Sample Card 4 -->
+            <a href="product.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md border border-outline-variant bg-surface-container-lowest overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="aspect-[3/4] bg-surface-container overflow-hidden relative">
+                <img src="images/image_7.png" alt="Warm Beige Linen Co-ord Set" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Listing Reviewed</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Size S</span>
+                  </header>
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Warm Beige Linen Co-ord Set</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nicobar · Very Good</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+                  <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹1,650</p>
+                  <span class="font-body text-body-sm text-on-surface-variant">Whitefield</span>
+                </div>
+              </div>
             </a>
           </div>
-        </section>
-<section id="join-home" class="max-w-3xl mx-auto px-8 py-20">
-  <div class="flex flex-col gap-6">
-    <span class="font-label text-label-md uppercase tracking-widest text-muted">08 / JOIN THE JOURNEY</span>
-    <h2 class="font-headline text-headline-lg text-charcoal">Be part of our journey.</h2>
-    <div data-signup-wrap><form data-signup data-source="home" novalidate class="relative flex flex-col gap-5 bg-beige border border-dashed border-hairline p-8 rounded-sm">
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <label class="flex flex-col gap-2"><span class="font-label text-label-md uppercase tracking-widest text-charcoal">Email or phone</span>
-      <input type="text" name="contact" inputmode="email" autocomplete="email" placeholder="you@domain.com or +91 ..." class="field" required></label>
-    <label class="flex flex-col gap-2"><span class="font-label text-label-md uppercase tracking-widest text-charcoal">First name (optional)</span>
-      <input type="text" name="name" autocomplete="given-name" placeholder="Optional" maxlength="60" class="field"></label>
-  </div>
-  <div class="flex flex-col gap-2"><span class="font-label text-label-md uppercase tracking-widest text-charcoal">Interests</span><div class="flex flex-wrap gap-3"><label class="inline-flex items-center gap-2 bg-ivory border border-hairline px-3.5 py-2 rounded-sm cursor-pointer has-[:checked]:border-charcoal"><input type="checkbox" name="interests" value="Sneh Everyday" class="rounded-none"><span class="font-body text-body-sm text-charcoal">Sneh Everyday</span></label><label class="inline-flex items-center gap-2 bg-ivory border border-hairline px-3.5 py-2 rounded-sm cursor-pointer has-[:checked]:border-charcoal"><input type="checkbox" name="interests" value="Sneh Little" class="rounded-none"><span class="font-body text-body-sm text-charcoal">Sneh Little</span></label><label class="inline-flex items-center gap-2 bg-ivory border border-hairline px-3.5 py-2 rounded-sm cursor-pointer has-[:checked]:border-charcoal"><input type="checkbox" name="interests" value="Sneh Rewear" class="rounded-none"><span class="font-body text-body-sm text-charcoal">Sneh Rewear</span></label></div></div>
-  <label class="flex items-start gap-3 pt-1"><input type="checkbox" name="consent" class="mt-1 rounded-none">
-    <span class="font-body text-body-sm text-charcoal">I consent to receive development updates and community polls from Sneh &amp; Co., and understand I can withdraw consent any time. <a href="privacy.html" class="underline">Privacy &amp; DPDP Notice</a>.</span></label>
-  <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><p data-form-error class="hidden font-body text-body-sm text-error" role="alert"></p>
-  <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-    <button type="submit" class="btn-primary">Count Me In</button>
-    <p class="font-body text-body-sm text-muted">Joining does not guarantee access to any product. None exists yet.</p>
-  </div>
-</form>
-<div data-form-success hidden class="bg-sage text-on-sage p-8 rounded-sm flex flex-col gap-4" role="status">
-  <div class="flex items-center gap-4">
-    <svg class="w-10 h-10 text-on-sage shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pencil-tick" d="M7 19l7 7 15-15"></path></svg>
-    <h3 class="font-headline text-headline-md text-on-sage">You're in. We'll share honest updates as we learn.</h3>
-  </div>
-  <p class="font-body text-body-sm text-on-sage">Thank you for joining the Founding List. No product exists yet, and joining does not guarantee access to anything.</p>
-</div></div>
-  </div>
-</section>
-      </main>
-    </div>
-
-    <footer class="bg-ivory border-t border-hairline">
-      <div class="max-w-7xl mx-auto px-8 py-12 flex flex-col md:flex-row justify-between gap-8">
-        <div class="flex flex-col gap-2 max-w-md">
-          <img src="assets/logo-crop.png" width="420" height="351" alt="Sneh &amp; Co." class="h-16 w-auto self-start mix-blend-multiply" loading="lazy">
-          <p class="font-body text-body-sm text-muted">A pre-launch Indian family clothing brand. Built in public, one honest question at a time.</p>
-          <p class="font-label text-label-sm uppercase tracking-widest text-charcoal pt-2">Bengaluru</p>
         </div>
-        <div class="flex flex-wrap gap-x-8 gap-y-3 items-start">
-          <a href="mailto:hello@snehandco.com" class="font-body text-body-sm text-charcoal hover:underline" data-cta="footer-email">hello@snehandco.com</a>
-          <a href="https://www.instagram.com/sneh_co" target="_blank" rel="noopener" class="font-body text-body-sm text-charcoal hover:underline" data-cta="instagram">instagram.com/sneh_co</a>
-          <a href="privacy.html" class="font-body text-body-sm text-charcoal underline">Privacy &amp; DPDP Notice</a>
+      </section>
+
+      <!-- How Sneh Works -->
+      <section id="how-it-works" class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">How Sneh works</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-sm">
+            Clothes stay with their families until ordered—reducing unnecessary warehousing while keeping every listing personally vetted.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">search</span>
+            <h3 class="font-headline text-headline-sm text-on-surface">Discover</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Browse thoughtfully reviewed clothing across Sneh Everyday and Sneh Little.</p>
+          </div>
+          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">checkroom</span>
+            <h3 class="font-headline text-headline-sm text-on-surface">Choose</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Find the right style, size and condition with clear photos and honest disclosures.</p>
+          </div>
+          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">auto_awesome</span>
+            <h3 class="font-headline text-headline-sm text-on-surface">Give it another story</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Once the seller reconfirms availability, your garment is dispatched directly to your home.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sell With Sneh Banner -->
+      <section id="sell-with-sneh" class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl pb-section">
+        <div class="rounded-xl border border-outline-variant bg-surface-container p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Sell with Sneh</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Your wardrobe may hold someone else&#39;s next favourite.</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              List pre-loved women&#39;s clothing—including maternity and pre-pregnancy pieces—and children&#39;s clothes up to 12 years. Keep your garments at home until an order is placed; our founder reviews every submission before it goes live.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <a href="sell.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add_circle_outline</span>
+              <span data-design-text-token="label-lg">Start Selling</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Section -->
+      <section id="trust-standards" class="bg-surface-container-low border-y border-outline-variant py-section">
+        <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="max-w-2xl mb-gutter-xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Thoughtfully reviewed. Clearly described. Bought with confidence.</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-sm">
+              Our review is based on actual photographs and seller declarations—never unverified quality claims.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">fact_check</span>
+              <h3 class="font-title text-title-sm text-on-surface">Approval-first</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Every listing is reviewed by Sneh &amp; Co. before publication.</p>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">photo_camera</span>
+              <h3 class="font-title text-title-sm text-on-surface">Actual photos</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Real garment photographs are required—no stock or brand images.</p>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">visibility</span>
+              <h3 class="font-title text-title-sm text-on-surface">Condition disclosed</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Wear grades and any minor defects must be clearly declared.</p>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">verified_user</span>
+              <h3 class="font-title text-title-sm text-on-surface">Seller verification</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Sellers verify contact details and reconfirm item availability.</p>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">support_agent</span>
+              <h3 class="font-title text-title-sm text-on-surface">Buyer protection</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Clear order tracking and structured complaint resolution.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brand Story -->
+      <section class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 rounded-xl border border-outline-variant overflow-hidden bg-surface-container">
+            <img src="images/image_8.png" alt="Hands gently folding a soft cream cotton garment in natural morning light" class="w-full h-full object-cover aspect-[4/3]">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-tertiary uppercase tracking-wider">Our Philosophy</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Loved once. Ready for another story.</h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              We believe clothing can carry memories, stories and value long after its first owner has outgrown it. Sneh &amp; Co. makes it easier for families to pass good clothes forward and find something lovely for the next chapter.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container border-t border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="images/image_9.png" alt="Sneh &amp; Co. logo" class="h-14 w-14 object-contain mix-blend-multiply">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-on-surface leading-none">Sneh &amp; Co.</span>
+                <span class="font-label text-label-sm text-secondary tracking-widest uppercase mt-1">Sneh Again</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Sneh Again — a curated, approval-first pre-loved clothing marketplace for women and children in India. Pilot community in Bengaluru.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Marketplace</h3>
+            <a href="#sneh-everyday" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Everyday</a>
+            <a href="#sneh-little" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Little</a>
+            <a href="#sell-with-sneh" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Sell with Sneh</a>
+            <a href="#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-primary">How It Works</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Trust &amp; Standards</h3>
+            <a href="#trust-standards" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Listing Standards</a>
+            <a href="listing-standards.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Buyer Protection</a>
+            <a href="shipping-returns.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shipping and Returns</a>
+            <a href="about.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">About Sneh &amp; Co.</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Connect</h3>
+            <a href="contact.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Contact</a>
+            <a href="privacy.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy Policy</a>
+            <a href="terms.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms and Conditions</a>
+            <a href="https://instagram.com/sneh_co" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Instagram</a>
+          </div>
+        </div>
+
+        <div class="mt-gutter-xl pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant">© 2026 Sneh &amp; Co., Bengaluru. All listings reviewed before publication.</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Prototype preview with fictional sample listings.</p>
         </div>
       </div>
-      <div class="max-w-7xl mx-auto px-8 pb-8"><p class="font-label text-label-sm uppercase tracking-widest text-muted">© 2026 Sneh &amp; Co., Bengaluru. Pre-launch. No product is for sale.</p></div>
     </footer>
+
   </div>
-  <script src="assets/js/site.js" defer></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script>
+
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-089S2098W9');
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('mobile-nav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.hasAttribute('hidden');
+          if (isHidden) {
+            nav.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            nav.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
   </script>
-</body>
-</html>
+
+
+<script src="assets/js/preview.js"></script></body></html>

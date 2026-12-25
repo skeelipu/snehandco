@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Sneh &amp; Co. — Sneh Again</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#344635',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4B5E4B',
+        'on-primary-container': '#F6FFF1',
+        'secondary': '#506351',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E5CE',
+        'on-secondary-container': '#233525',
+        'tertiary': '#633435',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#4E2325',
+        'dusty-rose': '#B57A7A',
+        'background': '#FFF8F4',
+        'on-background': '#201B13',
+        'surface': '#FFF8F4',
+        'surface-dim': '#E4D8CC',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEF2E5',
+        'surface-container': '#F8ECE0',
+        'surface-container-high': '#F2E6DA',
+        'surface-container-highest': '#EDE1D4',
+        'on-surface': '#201B13',
+        'surface-variant': '#E0E4DB',
+        'on-surface-variant': '#434842',
+        'outline': '#747871',
+        'outline-variant': '#C3C8C0',
+        'inverse-surface': '#362F27',
+        'inverse-on-surface': '#FBEFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E4',
+        'on-success-container': '#163B22',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#4A2E00',
+        'info': '#2B5B7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCEEF8',
+        'on-info-container': '#14344A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script><meta name="robots" content="noindex"/></head>
+<body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
+  <div class="min-h-[1024px] flex flex-col justify-between px-gutter-md py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Back Link -->
+    <div class="max-w-md w-full mx-auto">
+      <a href="catalogue.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Back to Marketplace</span>
+      </a>
+    </div>
+
+    <!-- Centered Auth Card -->
+    <main class="max-w-md w-full mx-auto my-gutter-xl">
+      <div class="rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Brand Lockup -->
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-14 w-14 object-contain mix-blend-multiply">
+          <div class="flex flex-col items-center">
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none" data-design-text-token="headline-sm">Sneh &amp; Co.</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase mt-1" data-design-text-token="label-sm">Sneh Again · Bengaluru Pilot</span>
+          </div>
+        </div>
+
+        <!-- Role Selector -->
+        <div role="tablist" aria-label="Account role" class="grid grid-cols-2 gap-gutter-xs rounded-full bg-surface-container-low p-1 border border-outline-variant">
+          <button type="button" role="tab" aria-selected="true" onclick="setRole(&#39;buyer&#39;, this)" class="role-tab rounded-full bg-primary text-on-primary py-2 font-label text-label-md transition-colors duration-state-change">
+            Buyer
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="setRole(&#39;seller&#39;, this)" class="role-tab rounded-full text-on-surface-variant py-2 font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+            Seller
+          </button>
+        </div>
+
+        <!-- Step 1: Mobile Number Entry -->
+        <form id="step-phone" onsubmit="sendOtp(event)" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="auth-heading" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Sign in to your wardrobe</h1>
+            <p id="auth-subhead" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Enter your 10-digit Indian mobile number to view saved items, track orders, or check out.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="mobile-input" class="font-label text-label-md text-on-surface">Mobile Number</label>
+            <div class="flex items-center rounded-md border border-outline-variant bg-surface-container-lowest focus-within:border-primary">
+              <span class="px-3 py-2.5 font-mono text-mono-sm text-on-surface-variant border-r border-outline-variant select-none">+91</span>
+              <input id="mobile-input" type="tel" maxlength="10" value="9845012345" placeholder="10-digit mobile number" class="w-full border-0 bg-transparent px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:ring-0">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Send 6-Digit OTP</span>
+          </button>
+        </form>
+
+        <!-- Step 2: OTP Verification (toggled via JS) -->
+        <form id="step-otp" hidden onsubmit="verifyOtp(event)" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Verify mobile number</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Enter the 6-digit code sent via SMS &amp; WhatsApp to <strong id="otp-target" class="tabular-nums">+91 98450 12345</strong>.
+              <button type="button" onclick="editPhone()" class="text-primary underline underline-offset-2 ml-1 font-label text-label-sm">Change</button>
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="otp-1" class="font-label text-label-md text-on-surface">6-Digit OTP</label>
+            <div class="grid grid-cols-6 gap-gutter-xs">
+              <input id="otp-1" type="text" maxlength="1" value="4" class="text-center rounded-md border border-outline-variant bg-surface-container-lowest py-2.5 font-mono text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              <input type="text" maxlength="1" value="8" class="text-center rounded-md border border-outline-variant bg-surface-container-lowest py-2.5 font-mono text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              <input type="text" maxlength="1" value="2" class="text-center rounded-md border border-outline-variant bg-surface-container-lowest py-2.5 font-mono text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              <input type="text" maxlength="1" value="9" class="text-center rounded-md border border-outline-variant bg-surface-container-lowest py-2.5 font-mono text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              <input type="text" maxlength="1" value="1" class="text-center rounded-md border border-outline-variant bg-surface-container-lowest py-2.5 font-mono text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              <input type="text" maxlength="1" value="6" class="text-center rounded-md border border-outline-variant bg-surface-container-lowest py-2.5 font-mono text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between font-body text-body-sm text-on-surface-variant">
+            <span>Resend OTP in <strong class="tabular-nums">00:28</strong></span>
+            <button type="button" class="font-label text-label-sm text-primary hover:underline">Send via WhatsApp</button>
+          </div>
+
+          <button type="submit" class="w-full rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Verify &amp; Continue</span>
+          </button>
+        </form>
+
+        <!-- Verified Confirmation State -->
+        <div id="step-verified" hidden role="status" class="rounded-lg bg-success-container text-on-success-container p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">verified</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-sm">Mobile number verified</span>
+            <span id="verified-desc" class="font-body text-body-sm">Redirecting to your Buyer Orders &amp; Saved Wardrobe...</span>
+          </div>
+        </div>
+
+        <!-- Privacy & Trust Note -->
+        <p class="font-body text-body-sm text-on-surface-variant text-center border-t border-outline-variant pt-gutter-md text-pretty">
+          We only use your mobile number for order reconfirmation, Bengaluru pickup coordination, and buyer protection updates.
+        </p>
+
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="max-w-md w-full mx-auto text-center">
+      <p class="font-body text-body-sm text-on-surface-variant">© 2026 Sneh &amp; Co., Bengaluru · Loved once. Ready for another story.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    var selectedRole = 'buyer';
+
+    function setRole(role, btn) {
+      selectedRole = role;
+      document.querySelectorAll('.role-tab').forEach(function (el) {
+        el.setAttribute('aria-selected', 'false');
+        el.className = 'role-tab rounded-full text-on-surface-variant py-2 font-label text-label-md hover:text-on-surface transition-colors duration-state-change';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'role-tab rounded-full bg-primary text-on-primary py-2 font-label text-label-md transition-colors duration-state-change';
+
+      var heading = document.getElementById('auth-heading');
+      var subhead = document.getElementById('auth-subhead');
+      if (role === 'seller') {
+        heading.textContent = 'Seller sign in';
+        subhead.textContent = 'Enter your registered Bengaluru mobile number to manage listings, review feedback, and confirm orders.';
+      } else {
+        heading.textContent = 'Sign in to your wardrobe';
+        subhead.textContent = 'Enter your 10-digit Indian mobile number to view saved items, track orders, or check out.';
+      }
+    }
+
+    function sendOtp(e) {
+      e.preventDefault();
+      var num = document.getElementById('mobile-input').value.trim() || '9845012345';
+      document.getElementById('otp-target').textContent = '+91 ' + num.slice(0, 5) + ' ' + num.slice(5);
+      document.getElementById('step-phone').setAttribute('hidden', '');
+      document.getElementById('step-otp').removeAttribute('hidden');
+    }
+
+    function editPhone() {
+      document.getElementById('step-otp').setAttribute('hidden', '');
+      document.getElementById('step-phone').removeAttribute('hidden');
+    }
+
+    function verifyOtp(e) {
+      e.preventDefault();
+      document.getElementById('step-otp').setAttribute('hidden', '');
+      document.getElementById('verified-desc').textContent = selectedRole === 'seller'
+        ? 'Redirecting to your Seller Dashboard...'
+        : 'Redirecting to your Buyer Orders & Saved Wardrobe...';
+      document.getElementById('step-verified').removeAttribute('hidden');
+    }
+  </script>
+
+
+<script src="assets/js/preview.js"></script></body></html>

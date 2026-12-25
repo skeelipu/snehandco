@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://snehandco.com/</loc></url>
-  <url><loc>https://snehandco.com/sneh-everyday.html</loc></url>
-  <url><loc>https://snehandco.com/sneh-little.html</loc></url>
-  <url><loc>https://snehandco.com/sneh-rewear.html</loc></url>
-  <url><loc>https://snehandco.com/our-story.html</loc></url>
-  <url><loc>https://snehandco.com/journal.html</loc></url>
-  <url><loc>https://snehandco.com/join.html</loc></url>
-  <url><loc>https://snehandco.com/privacy.html</loc></url>
+<url><loc>https://snehandco.com/</loc></url>
+<url><loc>https://snehandco.com/about</loc></url>
+<url><loc>https://snehandco.com/contact</loc></url>
+<url><loc>https://snehandco.com/feedback</loc></url>
+<url><loc>https://snehandco.com/listing-standards</loc></url>
+<url><loc>https://snehandco.com/privacy</loc></url>
+<url><loc>https://snehandco.com/terms</loc></url>
+<url><loc>https://snehandco.com/shipping-returns</loc></url>
+<url><loc>https://snehandco.com/catalogue</loc></url>
+<url><loc>https://snehandco.com/product</loc></url>
 </urlset>

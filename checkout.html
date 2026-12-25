@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag &amp; Checkout — Sneh &amp; Co.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#344635',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4B5E4B',
+        'on-primary-container': '#F6FFF1',
+        'secondary': '#506351',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E5CE',
+        'on-secondary-container': '#233525',
+        'tertiary': '#633435',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#4E2325',
+        'dusty-rose': '#B57A7A',
+        'background': '#FFF8F4',
+        'on-background': '#201B13',
+        'surface': '#FFF8F4',
+        'surface-dim': '#E4D8CC',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEF2E5',
+        'surface-container': '#F8ECE0',
+        'surface-container-high': '#F2E6DA',
+        'surface-container-highest': '#EDE1D4',
+        'on-surface': '#201B13',
+        'surface-variant': '#E0E4DB',
+        'on-surface-variant': '#434842',
+        'outline': '#747871',
+        'outline-variant': '#C3C8C0',
+        'inverse-surface': '#362F27',
+        'inverse-on-surface': '#FBEFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E4',
+        'on-success-container': '#163B22',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#4A2E00',
+        'info': '#2B5B7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCEEF8',
+        'on-info-container': '#14344A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script><meta name="robots" content="noindex"/></head>
+<body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Task Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-xs sm:gap-gutter-md">
+        <a href="catalogue.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change min-w-0">
+          <span class="material-symbols-outlined text-title-sm shrink-0" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Continue Shopping</span>
+          <span class="sm:hidden" data-design-text-token="label-md">Shop</span>
+        </a>
+
+        <a href="#top" class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-8 w-8 sm:h-10 sm:w-10 object-contain mix-blend-multiply">
+          <div class="flex flex-col items-start">
+            <span class="font-headline text-title-lg text-on-surface tracking-tight leading-none" data-design-text-token="title-lg">Sneh &amp; Co.</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase" data-design-text-token="label-sm">Sneh Again</span>
+          </div>
+        </a>
+
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-2.5 sm:px-3 py-1 font-label text-label-sm whitespace-nowrap">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">lock</span>
+          <span class="hidden sm:inline" data-design-text-token="label-sm">Protected Checkout</span>
+          <span class="sm:hidden" data-design-text-token="label-sm">Escrow</span>
+        </span>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1320px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl">
+
+      <!-- Page Heading -->
+      <div class="mb-gutter-xl flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-secondary uppercase tracking-widest" data-design-text-token="label-sm">Bengaluru Pilot · Single-Piece Pre-loved Orders</span>
+        <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface" data-design-text-token="display-md">Shopping Bag &amp; Checkout</h1>
+      </div>
+
+      <!-- Order Confirmation Banner (shown after Pay clicked) -->
+      <section id="order-confirmed" hidden role="status" class="mb-gutter-xl rounded-lg border border-outline-variant bg-success-container p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-md text-on-success-container shrink-0" aria-hidden="true">verified</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-success-container tabular-nums">ORDER #SA-2052</span>
+              <span class="inline-flex rounded-full bg-surface-container-lowest text-on-success-container px-3 py-0.5 font-label text-label-sm">Payment Held in Escrow</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-success-container">Thank you, Shruti. Your order is placed.</h2>
+            <p class="font-body text-body-md text-on-success-container text-pretty">
+              We have notified Ananya R. (Indiranagar) and Priya N. (Whitefield) to reconfirm availability within 24 hours. You will receive a WhatsApp &amp; email update once doorstep pickup is scheduled.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Checkout Grid -->
+      <div id="checkout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Bag Items, Bengaluru Delivery, Payment -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+          <!-- 1. Shopping Bag Items -->
+          <section aria-label="Items in your bag" class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Your Bag (<span id="bag-count" class="tabular-nums">2</span>)</h2>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">One-of-a-kind pieces</span>
+            </div>
+
+            <div id="bag-items" class="flex flex-col divide-y divide-outline-variant">
+              <!-- Item 1 -->
+              <article data-price="850" class="bag-item py-gutter-md first:pt-0 last:pb-0 flex items-start gap-gutter-md">
+                <img src="images/image_1.png" alt="Fabindia Handloom Sage Cotton Kurta" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm mb-1">
+                        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                        <span>Listing Reviewed</span>
+                      </span>
+                      <h3 class="font-title text-title-md text-on-surface">Fabindia Handloom Sage Cotton Kurta</h3>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹850</p>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Sneh Everyday · Size M · Like New · Seller: Ananya R., Indiranagar</p>
+                  <div class="flex items-center justify-between pt-gutter-xs">
+                    <span class="font-label text-label-sm text-secondary">24-hr seller reconfirmation applies</span>
+                    <button type="button" onclick="removeItem(this)" class="font-label text-label-sm text-on-surface-variant hover:text-error underline underline-offset-2">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Item 2 -->
+              <article data-price="480" class="bag-item py-gutter-md first:pt-0 last:pb-0 flex items-start gap-gutter-md">
+                <img src="images/image_2.png" alt="Oatmeal Organic Cotton Romper" class="w-20 h-24 object-cover rounded-md border border-outline-variant shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm mb-1">
+                        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                        <span>Listing Reviewed</span>
+                      </span>
+                      <h3 class="font-title text-title-md text-on-surface">Oatmeal Organic Cotton Romper</h3>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹480</p>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">Sneh Little · 6–12 months · Ed-a-Mamma · Like New · Seller: Priya N., Whitefield</p>
+                  <div class="flex items-center justify-between pt-gutter-xs">
+                    <span class="font-label text-label-sm text-secondary">24-hr seller reconfirmation applies</span>
+                    <button type="button" onclick="removeItem(this)" class="font-label text-label-sm text-on-surface-variant hover:text-error underline underline-offset-2">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 2. Bengaluru Delivery Details -->
+          <section aria-label="Bengaluru delivery details" class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Bengaluru Delivery Details</h2>
+              <span class="font-label text-label-sm text-on-surface-variant">2–4 business days</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="buyer-name" class="font-label text-label-md text-on-surface">Full Name</label>
+                <input id="buyer-name" type="text" value="Shruti Deshmukh" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="buyer-phone" class="font-label text-label-md text-on-surface">Mobile Number (WhatsApp updates)</label>
+                <input id="buyer-phone" type="tel" value="+91 98450 12345" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="buyer-area" class="font-label text-label-md text-on-surface">Bengaluru Neighbourhood</label>
+                <select id="buyer-area" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option selected>Koramangala (3rd–8th Block)</option>
+                  <option>Indiranagar</option>
+                  <option>HSR Layout</option>
+                  <option>Jayanagar</option>
+                  <option>Whitefield</option>
+                  <option>Sadashivanagar</option>
+                  <option>Malleshwaram</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="buyer-pin" class="font-label text-label-md text-on-surface">PIN Code</label>
+                <input id="buyer-pin" type="text" value="560034" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="buyer-address" class="font-label text-label-md text-on-surface">Flat / House No., Apartment &amp; Street</label>
+                <input id="buyer-address" type="text" value="Apt 304, Banyan Grove Residences, 80 Feet Road, Koramangala 4th Block" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Preferred Delivery Window</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <label class="flex items-center gap-gutter-sm rounded-md border border-primary bg-surface-container-low p-3 cursor-pointer">
+                    <input type="radio" name="slot" checked class="text-primary focus:ring-primary">
+                    <span class="font-body text-body-sm text-on-surface">Morning · 10:00 AM – 1:00 PM</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest p-3 cursor-pointer">
+                    <input type="radio" name="slot" class="text-primary focus:ring-primary">
+                    <span class="font-body text-body-sm text-on-surface">Evening · 4:00 PM – 7:00 PM</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Payment Method -->
+          <section aria-label="Payment method" class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Payment Method</h2>
+              <span class="font-label text-label-sm text-success">Escrow Protected</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="flex items-center gap-gutter-sm rounded-md border border-primary bg-surface-container-low p-gutter-md cursor-pointer">
+                <input type="radio" name="payment" checked onclick="toggleUpi(true)" class="text-primary focus:ring-primary">
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-on-surface">UPI (Google Pay, PhonePe, BHIM)</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Zero convenience fee · Instant refund if seller cannot reconfirm.</span>
+                  <div id="upi-input-wrap" class="mt-gutter-xs">
+                    <input type="text" placeholder="Enter UPI ID (e.g. shruti@okaxis)" class="w-full sm:w-80 rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                  </div>
+                </div>
+              </label>
+
+              <label class="flex items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-md cursor-pointer">
+                <input type="radio" name="payment" onclick="toggleUpi(false)" class="text-primary focus:ring-primary">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-on-surface">Credit or Debit Card</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Visa, Mastercard, RuPay supported via Razorpay.</span>
+                </div>
+              </label>
+
+              <label class="flex items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-md cursor-pointer">
+                <input type="radio" name="payment" onclick="toggleUpi(false)" class="text-primary focus:ring-primary">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-on-surface">NetBanking</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">HDFC, ICICI, SBI, Axis, Kotak and major Indian banks.</span>
+                </div>
+              </label>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Sticky Payment & Protection Summary -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+          <div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-gutter-sm" data-design-text-token="headline-sm">Payment Summary</h2>
+
+            <dl class="flex flex-col gap-gutter-sm font-body text-body-md">
+              <div class="flex items-center justify-between">
+                <dt class="text-on-surface-variant">Garments Subtotal</dt>
+                <dd id="summary-subtotal" class="text-on-surface tabular-nums">₹1,330</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-on-surface-variant">Bengaluru Doorstep Delivery</dt>
+                <dd id="summary-shipping" class="text-on-surface tabular-nums">₹80</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-on-surface-variant">Buyer Protection &amp; Packaging</dt>
+                <dd class="text-success font-label text-label-md">Included</dd>
+              </div>
+              <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-sm mt-gutter-xs">
+                <dt class="font-title text-title-lg text-on-surface">Total Payable</dt>
+                <dd id="summary-total" class="font-display text-headline-md text-on-surface tabular-nums">₹1,410</dd>
+              </div>
+            </dl>
+
+            <p id="free-shipping-hint" class="font-body text-body-sm text-secondary bg-secondary-container text-on-secondary-container rounded-md px-3 py-2">
+              Free Bengaluru delivery on orders above ₹1,500 (₹170 away).
+            </p>
+
+            <button id="pay-btn" type="button" onclick="completeOrder()" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-3.5 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">lock</span>
+              <span id="pay-btn-label" data-design-text-token="label-lg">Pay ₹1,410 Securely</span>
+            </button>
+
+            <ul class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant font-body text-body-sm text-on-surface-variant">
+              <li class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">fact_check</span>
+                <span>Seller reconfirms garment within 24 hours</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">assignment_return</span>
+                <span>48-hour mismatch or undisclosed-flaw return</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">shield</span>
+                <span>Escrow-held payment until safe delivery</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function recalculateTotals() {
+      var items = document.querySelectorAll('.bag-item');
+      var subtotal = 0;
+      items.forEach(function (item) {
+        subtotal += parseInt(item.getAttribute('data-price'), 10) || 0;
+      });
+      var shipping = subtotal === 0 ? 0 : (subtotal >= 1500 ? 0 : 80);
+      var total = subtotal + shipping;
+
+      document.getElementById('bag-count').textContent = items.length;
+      document.getElementById('summary-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      document.getElementById('summary-shipping').textContent = shipping === 0 ? 'Free' : '₹' + shipping;
+      document.getElementById('summary-total').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('pay-btn-label').textContent = 'Pay ₹' + total.toLocaleString('en-IN') + ' Securely';
+
+      var hint = document.getElementById('free-shipping-hint');
+      if (subtotal === 0) {
+        hint.setAttribute('hidden', '');
+      } else if (subtotal >= 1500) {
+        hint.textContent = 'You unlocked free Bengaluru doorstep delivery.';
+      } else {
+        hint.textContent = 'Free Bengaluru delivery on orders above ₹1,500 (₹' + (1500 - subtotal) + ' away).';
+      }
+    }
+
+    function removeItem(btn) {
+      var item = btn.closest('.bag-item');
+      if (item) {
+        item.remove();
+        recalculateTotals();
+      }
+    }
+
+    function toggleUpi(show) {
+      var wrap = document.getElementById('upi-input-wrap');
+      if (show) {
+        wrap.removeAttribute('hidden');
+      } else {
+        wrap.setAttribute('hidden', '');
+      }
+    }
+
+    function completeOrder() {
+      document.getElementById('order-confirmed').removeAttribute('hidden');
+      document.getElementById('pay-btn').disabled = true;
+      document.getElementById('pay-btn').className = 'w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-variant text-on-surface-variant px-gutter-lg py-3.5 font-label text-label-lg cursor-not-allowed';
+      document.getElementById('pay-btn-label').textContent = 'Order Placed (#SA-2052)';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+
+<script src="assets/js/preview.js"></script></body></html>

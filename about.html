@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Sneh &amp; Co. — Sneh Again</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#344635',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4B5E4B',
+        'on-primary-container': '#F6FFF1',
+        'secondary': '#506351',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E5CE',
+        'on-secondary-container': '#233525',
+        'tertiary': '#633435',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#4E2325',
+        'dusty-rose': '#B57A7A',
+        'background': '#FFF8F4',
+        'on-background': '#201B13',
+        'surface': '#FFF8F4',
+        'surface-dim': '#E4D8CC',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEF2E5',
+        'surface-container': '#F8ECE0',
+        'surface-container-high': '#F2E6DA',
+        'surface-container-highest': '#EDE1D4',
+        'on-surface': '#201B13',
+        'surface-variant': '#E0E4DB',
+        'on-surface-variant': '#434842',
+        'outline': '#747871',
+        'outline-variant': '#C3C8C0',
+        'inverse-surface': '#362F27',
+        'inverse-on-surface': '#FBEFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E4',
+        'on-success-container': '#163B22',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#4A2E00',
+        'info': '#2B5B7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCEEF8',
+        'on-info-container': '#14344A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script></head>
+<body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Announcement Strip -->
+    <div class="bg-primary text-on-primary px-gutter-md py-2 text-center">
+      <p class="font-label text-label-sm tracking-wide truncate">
+        Sneh Again · Bengaluru Pilot · Every listing personally reviewed before publication
+      </p>
+    </div>
+
+    <!-- Storefront Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg flex-1">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Primary categories" class="hidden lg:flex items-center gap-gutter-lg">
+            <a href="catalogue.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sneh Everyday</a>
+            <a href="catalogue.html" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sneh Little</a>
+            <a href="index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
+            <a href="sell.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Sell with Sneh</a>
+          </nav>
+        </div>
+
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-11 w-11 object-contain mix-blend-multiply">
+          <div class="flex flex-col items-start">
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none">Sneh &amp; Co.</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase">Sneh Again</span>
+          </div>
+        </a>
+
+        <div class="flex items-center justify-end gap-gutter-sm lg:gap-gutter-md flex-1">
+          <a href="listing-standards.html" class="hidden xl:inline-block font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Listing Standards</a>
+          <a href="sign-in.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-lowest px-gutter-md py-1.5 font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">person_outline</span>
+            <span>Sign In</span>
+          </a>
+          <button type="button" aria-label="Saved garments" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </button>
+          <button type="button" aria-label="Shopping bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm">
+          <a href="catalogue.html" class="font-label text-label-lg text-on-surface py-1.5">Sneh Everyday</a>
+          <a href="catalogue.html" class="font-label text-label-lg text-on-surface py-1.5">Sneh Little</a>
+          <a href="index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant py-1.5">How It Works</a>
+          <a href="sell.html" class="font-label text-label-lg text-on-surface-variant py-1.5">Sell with Sneh</a>
+          <a href="listing-standards.html" class="font-label text-label-lg text-on-surface-variant py-1.5">Listing Standards</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- About Hero -->
+      <section class="bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-secondary uppercase tracking-widest">About Sneh &amp; Co. · Sneh Again</span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Loved once. Ready for another story.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Sneh &amp; Co. is reimagining how Indian families pass on quality clothing. Through <strong>Sneh Again</strong>, we connect women and parents in Bengaluru who want to give well-cared-for garments a second home—without the clutter of unmoderated classifieds or the waste of fast fashion.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              We do not manufacture or stock new clothing lines. Every piece on Sneh Again comes directly from another family&#39;s wardrobe, stays safely with its seller until ordered, and is personally reviewed by our team before it appears publicly.
+            </p>
+          </div>
+          <div class="lg:col-span-6 rounded-xl border border-outline-variant overflow-hidden bg-surface-container">
+            <img src="images/image_1.png" alt="Hands gently folding a soft cream cotton garment in natural morning light" class="w-full h-full object-cover aspect-[4/3]">
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Core Commitments -->
+      <section class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">favorite</span>
+            <h2 class="font-headline text-headline-sm text-on-surface">Warmth without clutter</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+              A calm, editorial marketplace designed for mothers, women, and families—never a noisy discount bin.
+            </p>
+          </article>
+          <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">verified</span>
+            <h2 class="font-headline text-headline-sm text-on-surface">Approval-first curation</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Every submission stays private until we review its four actual photographs, condition grade, and honest flaw disclosure.
+            </p>
+          </article>
+          <article class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">eco</span>
+            <h2 class="font-headline text-headline-sm text-on-surface">Circular by design</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Our seller-retained Bengaluru pilot avoids unnecessary warehousing and keeps good cotton, linen, and handloom pieces in circulation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Community & Support Callout -->
+      <section class="bg-surface-container-low border-t border-outline-variant">
+        <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-secondary uppercase tracking-widest">Bengaluru Pilot Community</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Questions, orders, or ideas for Sneh Again?</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Our Indiranagar team is happy to help with active orders, 48-hour mismatch claims, or suggestions for what we should add next.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="contact.html" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              Contact Us
+            </a>
+            <a href="feedback.html" class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-lg py-3 font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              Share Feedback
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-surface-container border-t border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl py-section">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="images/image_2.png" alt="Sneh &amp; Co. logo" class="h-14 w-14 object-contain mix-blend-multiply">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-on-surface leading-none">Sneh &amp; Co.</span>
+                <span class="font-label text-label-sm text-secondary tracking-widest uppercase mt-1">Sneh Again</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Sneh Again — a curated, approval-first pre-loved clothing marketplace for women and children in India. Pilot community in Bengaluru.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Marketplace</h3>
+            <a href="catalogue.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Everyday</a>
+            <a href="catalogue.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Little</a>
+            <a href="sell.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Sell with Sneh</a>
+            <a href="index.html#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-primary">How It Works</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Trust &amp; Standards</h3>
+            <a href="listing-standards.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Listing Standards</a>
+            <a href="listing-standards.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Buyer Protection</a>
+            <a href="shipping-returns.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shipping and Returns</a>
+            <a href="about.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">About Sneh &amp; Co.</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Connect</h3>
+            <a href="contact.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Contact</a>
+            <a href="privacy.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy Policy</a>
+            <a href="terms.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms and Conditions</a>
+            <a href="https://instagram.com/sneh_co" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Instagram</a>
+          </div>
+        </div>
+
+        <div class="mt-gutter-xl pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant">© 2026 Sneh &amp; Co., Bengaluru. All listings reviewed before publication.</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Prototype preview with fictional sample listings.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('mobile-nav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.hasAttribute('hidden');
+          if (isHidden) {
+            nav.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            nav.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+
+    function submitContact(e) {
+      e.preventDefault();
+      var status = document.getElementById('contact-status');
+      status.className = 'font-label text-label-md text-success';
+      status.textContent = 'Message sent to Sneh & Co. Bengaluru support.';
+    }
+  </script>
+
+
+<script src="assets/js/preview.js"></script></body></html>

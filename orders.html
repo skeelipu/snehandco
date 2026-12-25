@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Orders &amp; Tracking — Sneh &amp; Co.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#344635',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4B5E4B',
+        'on-primary-container': '#F6FFF1',
+        'secondary': '#506351',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E5CE',
+        'on-secondary-container': '#233525',
+        'tertiary': '#633435',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#4E2325',
+        'dusty-rose': '#B57A7A',
+        'background': '#FFF8F4',
+        'on-background': '#201B13',
+        'surface': '#FFF8F4',
+        'surface-dim': '#E4D8CC',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEF2E5',
+        'surface-container': '#F8ECE0',
+        'surface-container-high': '#F2E6DA',
+        'surface-container-highest': '#EDE1D4',
+        'on-surface': '#201B13',
+        'surface-variant': '#E0E4DB',
+        'on-surface-variant': '#434842',
+        'outline': '#747871',
+        'outline-variant': '#C3C8C0',
+        'inverse-surface': '#362F27',
+        'inverse-on-surface': '#FBEFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF3E4',
+        'on-success-container': '#163B22',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#4A2E00',
+        'info': '#2B5B7A',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCEEF8',
+        'on-info-container': '#14344A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script><meta name="robots" content="noindex"/></head>
+<body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Portal Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1320px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-xs sm:gap-gutter-md">
+        <a href="catalogue.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change min-w-0">
+          <span class="material-symbols-outlined text-title-sm shrink-0" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Back to Marketplace</span>
+          <span class="sm:hidden" data-design-text-token="label-md">Shop</span>
+        </a>
+
+        <a href="#top" class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-8 w-8 sm:h-10 sm:w-10 object-contain mix-blend-multiply">
+          <div class="flex flex-col items-start">
+            <span class="font-headline text-title-lg text-on-surface tracking-tight leading-none" data-design-text-token="title-lg">Sneh &amp; Co.</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase" data-design-text-token="label-sm">Sneh Again</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="hidden md:inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low border border-outline-variant px-3 py-1 font-label text-label-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">person_outline</span>
+            <span data-design-text-token="label-sm">Shruti Deshmukh</span>
+          </span>
+          <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-2.5 sm:px-3 py-1 font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="hidden sm:inline">My Orders</span>
+            <span class="sm:hidden">Orders</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1320px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Heading & Filter Tabs -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span class="font-label text-label-sm text-secondary uppercase tracking-widest" data-design-text-token="label-sm">Bengaluru Pilot · Escrow-Protected Orders</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface" data-design-text-token="display-md">Your Orders &amp; Tracking</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Track 24-hour seller reconfirmation, Bengaluru doorstep delivery, and 48-hour mismatch returns.
+          </p>
+        </div>
+
+        <div role="tablist" aria-label="Filter orders" class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+          <button type="button" role="tab" aria-selected="true" onclick="filterOrders(&#39;all&#39;, this)" class="order-tab rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md">All (3)</button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterOrders(&#39;active&#39;, this)" class="order-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-3.5 py-1.5 font-label text-label-md">Active (2)</button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterOrders(&#39;delivered&#39;, this)" class="order-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-3.5 py-1.5 font-label text-label-md">Delivered (1)</button>
+        </div>
+      </section>
+
+      <!-- Orders Stack -->
+      <section aria-label="Order list" class="flex flex-col gap-gutter-lg">
+
+        <!-- Order 1: Awaiting Seller Reconfirmation -->
+        <article data-ostatus="active" class="order-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">ORDER #SA-2052</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-warning-container text-on-warning-container px-3 py-1 font-label text-label-sm">
+                Awaiting Seller Reconfirmation
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-sm text-on-surface-variant">Placed 24 Dec 2026</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums">₹1,410</span>
+            </div>
+          </div>
+
+          <!-- 4-Step Progress Tracker -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div class="rounded-md bg-success-container text-on-success-container p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm">1. Order Placed</span>
+              <span class="font-body text-body-sm">Payment in escrow</span>
+            </div>
+            <div class="rounded-md bg-warning-container text-on-warning-container p-3 flex flex-col gap-0.5 border border-outline-variant">
+              <span class="font-label text-label-sm">2. Seller Reconfirm</span>
+              <span class="font-body text-body-sm">18 hrs remaining</span>
+            </div>
+            <div class="rounded-md bg-surface-container-low text-on-surface-variant p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm">3. Pickup &amp; Dispatch</span>
+              <span class="font-body text-body-sm">Pending reconfirm</span>
+            </div>
+            <div class="rounded-md bg-surface-container-low text-on-surface-variant p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm">4. Delivered</span>
+              <span class="font-body text-body-sm">Koramangala 4th Block</span>
+            </div>
+          </div>
+
+          <!-- Items -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="flex items-start gap-gutter-md rounded-md border border-outline-variant bg-surface-container-low p-gutter-md">
+              <img src="images/image_1.png" alt="Fabindia Handloom Sage Cotton Kurta" class="w-16 h-20 object-cover rounded-md border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-title text-title-sm text-on-surface">Fabindia Handloom Sage Cotton Kurta</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Size M · Like New · Seller: Ananya R. (Indiranagar)</p>
+                <p class="font-title text-title-sm text-on-surface tabular-nums pt-1">₹850</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md rounded-md border border-outline-variant bg-surface-container-low p-gutter-md">
+              <img src="images/image_2.png" alt="Oatmeal Organic Cotton Romper" class="w-16 h-20 object-cover rounded-md border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-title text-title-sm text-on-surface">Oatmeal Organic Cotton Romper</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">6–12m · Like New · Seller: Priya N. (Whitefield)</p>
+                <p class="font-title text-title-sm text-on-surface tabular-nums pt-1">₹480</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Order 2: Out for Delivery -->
+        <article data-ostatus="active" class="order-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">ORDER #SA-2031</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-info-container text-on-info-container px-3 py-1 font-label text-label-sm">
+                Out for Delivery Today
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-sm text-on-surface-variant">Placed 22 Dec 2026</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums">₹1,650</span>
+            </div>
+          </div>
+
+          <!-- 4-Step Progress Tracker -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div class="rounded-md bg-success-container text-on-success-container p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm">1. Order Placed</span>
+              <span class="font-body text-body-sm">22 Dec · 11:20 AM</span>
+            </div>
+            <div class="rounded-md bg-success-container text-on-success-container p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm">2. Seller Reconfirmed</span>
+              <span class="font-body text-body-sm">22 Dec · 4:05 PM</span>
+            </div>
+            <div class="rounded-md bg-info-container text-on-info-container p-3 flex flex-col gap-0.5 border border-outline-variant">
+              <span class="font-label text-label-sm">3. Out for Delivery</span>
+              <span class="font-body text-body-sm">Today · 4 PM – 7 PM</span>
+            </div>
+            <div class="rounded-md bg-surface-container-low text-on-surface-variant p-3 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm">4. Delivered</span>
+              <span class="font-body text-body-sm">48-hr protection starts</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md rounded-md border border-outline-variant bg-surface-container-low p-gutter-md">
+            <img src="images/image_3.png" alt="Warm Beige Linen Co-ord Set" class="w-16 h-20 object-cover rounded-md border border-outline-variant shrink-0">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-sm text-on-surface">Warm Beige Linen Co-ord Set</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Nicobar · Size S · Very Good · Dispatched from Whitefield</p>
+              <p class="font-title text-title-sm text-on-surface tabular-nums pt-1">₹1,650 (Free delivery)</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Order 3: Delivered with 48-hr Mismatch Return -->
+        <article data-ostatus="delivered" class="order-card rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">ORDER #SA-1995</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success-container text-on-success-container px-3 py-1 font-label text-label-sm">
+                Delivered · 48-hr Protection Active
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-sm text-on-surface-variant">Delivered 23 Dec 2026</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums">₹630</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <img src="images/image_4.png" alt="Block Print Cotton Frock" class="w-16 h-20 object-cover rounded-md border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-title text-title-sm text-on-surface">Block Print Cotton Frock (4–6 yrs)</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Unbranded Boutique · Like New · Delivered to Koramangala</p>
+                <p class="font-body text-body-sm text-secondary pt-1">Mismatch return window open until 25 Dec, 6:00 PM</p>
+              </div>
+            </div>
+
+            <button type="button" onclick="toggleReturnForm()" class="self-start sm:self-center inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface px-gutter-md py-2 font-label text-label-md hover:border-primary transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">assignment_return</span>
+              <span>Report Mismatch</span>
+            </button>
+          </div>
+
+          <!-- Inline 48-hr Mismatch Return Drawer -->
+          <div id="return-form" hidden class="rounded-md border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-on-surface">48-Hour Buyer Protection Claim</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="return-reason" class="font-label text-label-md text-on-surface">What did not match the listing?</label>
+                <select id="return-reason" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface">
+                  <option>Undisclosed stain, tear, or defect</option>
+                  <option>Incorrect size or age label</option>
+                  <option>Wrong garment delivered</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="return-note" class="font-label text-label-md text-on-surface">Brief description</label>
+                <input id="return-note" type="text" placeholder="Describe the issue for our Bengaluru team..." class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface">
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="return-status" class="font-body text-body-sm text-on-surface-variant">Free doorstep pickup and full refund once verified.</span>
+              <button type="button" onclick="submitReturn()" class="rounded-full bg-primary text-on-primary px-gutter-lg py-2 font-label text-label-md hover:bg-primary-container">
+                Submit Claim
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function filterOrders(status, tabBtn) {
+      document.querySelectorAll('.order-tab').forEach(function (el) {
+        el.setAttribute('aria-selected', 'false');
+        el.className = 'order-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-3.5 py-1.5 font-label text-label-md';
+      });
+      tabBtn.setAttribute('aria-selected', 'true');
+      tabBtn.className = 'order-tab rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md';
+
+      document.querySelectorAll('.order-card').forEach(function (card) {
+        if (status === 'all' || card.getAttribute('data-ostatus') === status) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function toggleReturnForm() {
+      var form = document.getElementById('return-form');
+      if (form.hasAttribute('hidden')) {
+        form.removeAttribute('hidden');
+      } else {
+        form.setAttribute('hidden', '');
+      }
+    }
+
+    function submitReturn() {
+      var status = document.getElementById('return-status');
+      status.className = 'font-label text-label-md text-success';
+      status.textContent = 'Claim logged (#RET-402). Pickup will be scheduled within 24 hours.';
+    }
+  </script>
+
+
+<script src="assets/js/preview.js"></script></body></html>
