@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Up — Sneh &amp; Co. — Sneh Again</title>
+  <title>Sign Up — Sneh &amp; Co. — Sneh Preloved</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -162,12 +162,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <img src="assets/logo-crop.png" alt="Sneh &amp; Co. logo" class="h-14 w-14 object-contain mix-blend-multiply">
           <div class="flex flex-col items-center">
             <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none" data-design-text-token="headline-sm">Sneh &amp; Co.</span>
-            <span class="font-label text-label-sm text-secondary tracking-widest uppercase mt-1" data-design-text-token="label-sm">Sneh Again · Bengaluru Pilot</span>
+            <span class="font-label text-label-sm text-secondary tracking-widest uppercase mt-1" data-design-text-token="label-sm">Sneh Preloved · Bengaluru Pilot</span>
           </div>
         </div>
 
         <!-- Account Intent Selector -->
-        <div role="tablist" aria-label="How would you like to use Sneh Again?" class="grid grid-cols-3 gap-gutter-xs rounded-full bg-surface-container-low p-1 border border-outline-variant">
+        <div role="tablist" aria-label="How would you like to use Sneh Preloved?" class="grid grid-cols-3 gap-gutter-xs rounded-full bg-surface-container-low p-1 border border-outline-variant">
           <button type="button" role="tab" aria-selected="true" onclick="setIntent(&#39;buyer&#39;, this)" class="intent-tab rounded-full bg-primary text-on-primary py-2 font-label text-label-md transition-colors duration-state-change">
             Buyer
           </button>
@@ -265,7 +265,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="step-created" hidden role="status" class="rounded-lg bg-success-container text-on-success-container p-gutter-md flex items-start gap-gutter-sm">
           <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">verified</span>
           <div class="flex flex-col gap-0.5">
-            <span id="welcome-title" class="font-title text-title-sm">Welcome to Sneh Again!</span>
+            <span id="welcome-title" class="font-title text-title-sm">Welcome to Sneh Preloved!</span>
             <span id="welcome-desc" class="font-body text-body-sm">Your Bengaluru account is ready. Taking you to the marketplace...</span>
           </div>
         </div>
@@ -280,7 +280,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Minimal Footer -->
     <footer class="max-w-md w-full mx-auto text-center">
-      <p class="font-body text-body-sm text-on-surface-variant">© 2026 Sneh &amp; Co., Bengaluru · Loved once. Ready for another story.</p>
+      <p class="font-body text-body-sm text-on-surface-variant">© 2027 Sneh &amp; Co., Bengaluru · Loved once. Ready for another story.</p>
     </footer>
 
   </div>
@@ -324,7 +324,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       e.preventDefault();
       var name = document.getElementById('signup-name').value.trim();
       if (name) {
-        document.getElementById('welcome-title').textContent = 'Welcome to Sneh Again, ' + name.split(' ')[0] + '!';
+        document.getElementById('welcome-title').textContent = 'Welcome to Sneh Preloved, ' + name.split(' ')[0] + '!';
       }
       document.getElementById('welcome-desc').textContent = selectedIntent === 'seller'
         ? 'Your account is verified. Taking you to Seller Onboarding...'
