@@ -1,1 +1,6 @@
 CREATE TABLE IF NOT EXISTS kv (store TEXT, key TEXT, value TEXT, PRIMARY KEY (store, key));
+CREATE TABLE IF NOT EXISTS users (email TEXT PRIMARY KEY, name TEXT, created INTEGER);
+CREATE TABLE IF NOT EXISTS otps (email TEXT PRIMARY KEY, hash TEXT, sent INTEGER, tries INTEGER);
+CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, email TEXT, expires INTEGER);
+CREATE TABLE IF NOT EXISTS listings (id TEXT PRIMARY KEY, email TEXT, details TEXT, status TEXT, created INTEGER);
+CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, listing_id TEXT, bytes BLOB);

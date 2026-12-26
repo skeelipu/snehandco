@@ -26,16 +26,4 @@
     const to = /shopping.?bag/i.test(label) ? 'checkout.html' : /sign in|person_outline/i.test(label) ? 'sign-in.html' : null;
     if (to) location.href = to;
   });
-  // Sign-up: saves a contact to Brevo only if the visitor ticks the box.
-  const su = document.getElementById('signup-mobile')?.form;
-  if (su) {
-    const box = document.createElement('label');
-    box.style.cssText = 'display:flex;gap:8px;margin:8px 0';
-    box.innerHTML = '<input type="checkbox" id="launch-updates"> Save my number for launch updates.';
-    su.querySelector('[type=submit]').before(box);
-    su.addEventListener('submit', () => {
-      if (!document.getElementById('launch-updates').checked) return;
-      fetch('/.netlify/functions/subscribe', { method: 'POST', body: JSON.stringify({ name: document.getElementById('signup-name').value, contact: document.getElementById('signup-mobile').value, consent: true, interests: ['Sneh Rewear'], source: 'sign-up' }) });
-    });
-  }
 })();
