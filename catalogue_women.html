@@ -160,8 +160,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
           </button>
           <nav aria-label="Primary categories" class="hidden lg:flex items-center gap-gutter-lg">
-            <a href="catalogue.html" data-quick-cat="Sneh Everyday" class="font-label text-label-lg text-primary underline underline-offset-4">Sneh Everyday</a>
-            <a href="catalogue.html" data-quick-cat="Sneh Little" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sneh Little</a>
+            <a href="catalogue_women.html" data-quick-cat="Sneh Everyday" class="font-label text-label-lg text-primary underline underline-offset-4">Sneh Everyday</a>
+            <a href="catalogue_little.html" data-quick-cat="Sneh Little" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Sneh Little</a>
             <a href="index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
             <a href="sell.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Sell with Sneh</a>
           </nav>
@@ -194,8 +194,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div id="mobile-nav" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-md py-gutter-md">
         <nav class="flex flex-col gap-gutter-sm">
-          <a href="catalogue.html" class="font-label text-label-lg text-on-surface py-1.5">Sneh Everyday</a>
-          <a href="catalogue.html" class="font-label text-label-lg text-on-surface py-1.5">Sneh Little</a>
+          <a href="catalogue_women.html" class="font-label text-label-lg text-on-surface py-1.5">Sneh Everyday</a>
+          <a href="catalogue_little.html" class="font-label text-label-lg text-on-surface py-1.5">Sneh Little</a>
           <a href="index.html#how-it-works" class="font-label text-label-lg text-on-surface-variant py-1.5">How It Works</a>
           <a href="sell.html" class="font-label text-label-lg text-on-surface-variant py-1.5">Sell with Sneh</a>
           <a href="listing-standards.html" class="font-label text-label-lg text-on-surface-variant py-1.5">Listing Standards</a>
@@ -215,17 +215,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-label text-label-sm">Approved &amp; Published Only · Sample Demo Data</span>
               </div>
               <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance mt-1">
-                Pre-loved Marketplace
+                Women's 'Preloved Marketplace
               </h1>
               <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
-                Browse thoughtfully reviewed women&#39;s and children&#39;s clothing across Bengaluru. No registration required to explore.
+                Browse thoughtfully reviewed women&#39;s clothing across Bengaluru. No registration required to explore.
               </p>
             </div>
 
             <!-- Search Input -->
             <div class="w-full lg:w-80">
               <label class="flex flex-col gap-gutter-xs">
-                <span class="sr-only">Search pre-loved garments</span>
+                <span class="sr-only">Search preloved garments</span>
                 <div class="relative flex items-center">
                   <span class="material-symbols-outlined text-title-sm text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
                   <input id="search-input" type="search" placeholder="Search kurtas, maternity, rompers..." class="w-full rounded-full border border-outline-variant bg-surface-container-lowest pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary">
@@ -236,10 +236,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Quick Category Pills -->
           <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Marketplace collections">
-            <button type="button" data-cat-tab="All" class="cat-tab rounded-full px-gutter-md py-2 font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">All Approved (8)</button>
             <button type="button" data-cat-tab="Sneh Everyday" class="cat-tab rounded-full px-gutter-md py-2 font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary transition-colors duration-state-change">Sneh Everyday · Women (4)</button>
-            <button type="button" data-cat-tab="Sneh Little" class="cat-tab rounded-full px-gutter-md py-2 font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary transition-colors duration-state-change">Sneh Little · 0–12 Years (4)</button>
-            <button type="button" data-cat-tab="Maternity &amp; Nursing" class="cat-tab rounded-full px-gutter-md py-2 font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary transition-colors duration-state-change">Maternity &amp; Pre-pregnancy (2)</button>
+            <button type="button" data-cat-tab="Nursing" class="cat-tab rounded-full px-gutter-md py-2 font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary transition-colors duration-state-change">Nursing</button>
+            <button type="button" data-cat-tab="Maternity" class="cat-tab rounded-full px-gutter-md py-2 font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary transition-colors duration-state-change">Maternity</button>
           </div>
         </div>
       </section>
@@ -273,18 +272,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="flex flex-col gap-gutter-lg">
-              <!-- Age Group (Sneh Little) -->
-              <div class="flex flex-col gap-gutter-xs">
-                <label for="filter-age" class="font-label text-label-md text-on-surface">Age Group (Sneh Little)</label>
-                <select id="filter-age" class="rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
-                  <option value>All age groups</option>
-                  <option value="Newborn (0–3m)">Newborn (0–3 months)</option>
-                  <option value="6–12m">6–12 months</option>
-                  <option value="2–4 yrs">2–4 years</option>
-                  <option value="4–6 yrs">4–6 years</option>
-                </select>
-              </div>
-
               <!-- Women's Size -->
               <div class="flex flex-col gap-gutter-xs">
                 <label for="filter-size" class="font-label text-label-md text-on-surface">Size</label>
@@ -617,7 +604,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">checkroom</span>
               <h3 class="font-headline text-headline-sm text-on-surface">No approved garments match those filters</h3>
               <p class="font-body text-body-md text-on-surface-variant max-w-md">
-                Try clearing a filter or broadening your price range to explore more pre-loved pieces.
+                Try clearing a filter or broadening your price range to explore more preloved pieces.
               </p>
               <button id="empty-reset-btn" type="button" class="mt-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-label text-label-md">
                 Clear all filters
@@ -643,14 +630,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
             <p class="font-body text-body-sm text-on-surface-variant">
-              Sneh Preloved — a curated, approval-first pre-loved clothing marketplace for women and children in India. Pilot community in Bengaluru.
+              Sneh Preloved — a curated, approval-first preloved clothing marketplace for women and children in India. Pilot community in Bengaluru.
             </p>
           </div>
 
           <div class="flex flex-col gap-gutter-xs">
             <h3 class="font-label text-label-md text-on-surface uppercase tracking-wider mb-1">Marketplace</h3>
-            <a href="catalogue.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Everyday</a>
-            <a href="catalogue.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Little</a>
+            <a href="catalogue_women.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Everyday</a>
+            <a href="catalogue_little.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Shop Sneh Little</a>
             <a href="sell.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Sell with Sneh</a>
             <a href="index.html#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-primary">How It Works</a>
           </div>
