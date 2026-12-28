@@ -67,6 +67,27 @@
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.75));
     };
+    const s2 = $('step-2');
+    const [sub, age] = s2.querySelectorAll('select');
+    const [price, original] = s2.querySelectorAll('input[type=number]');
+    const fill = (el, list) => { el.innerHTML = list.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); };
+    const used = document.createElement('select'); used.className = price.className;
+    fill(used, [['lt3', 'Used under 3 months'], ['m3to6', 'Used 3 to 6 months'], ['gt6', 'Used over 6 months']]);
+    [...s2.querySelectorAll('input[type=text]')].find((i) => i.value === '1 year')?.replaceWith(used);
+    const kids = () => document.querySelector('#step-1 input[value="Sneh Little"]').checked;
+    const groups = () => {
+      fill(sub, (kids() ? ['Baby and toddler clothing', 'Everyday clothing', 'Festive wear'] : ['Everyday', 'Maternity', 'Nursing']).map((x) => [x, x]));
+      fill(age, (kids() ? ['0-3 months', '3-6 months', '6-9 months', '9-12 months', '1-2 years', '2-4 years', '4-6 years', '6-9 years', '9-12 years'] : ['Adult']).map((x) => [x, x]));
+    };
+    const note = document.createElement('p'); note.style.cssText = 'font-weight:600;margin:12px 0'; s2.append(note);
+    const calc = async () => {
+      const q = await call('/api/quote?' + new URLSearchParams({ original: original.value, used: used.value, price: price.value, kind: kids() ? 'little' : 'women' }));
+      note.textContent = `Maximum ₹${q.max}. Fee ₹${q.commission}, delivery ₹${q.delivery}. You receive ₹${q.payout}.` + (+original.value > q.limit ? ` Buying price counted up to ₹${q.limit}.` : '') + (q.ok ? '' : ' Price not allowed.');
+    };
+    [price, original, used].forEach((el) => el.addEventListener('input', calc));
+    document.querySelectorAll('#step-1 input').forEach((i) => i.addEventListener('change', groups));
+    document.querySelectorAll('#step-1 input').forEach((i) => i.addEventListener('change', calc));
+    groups(); calc();
     document.addEventListener('click', async (e) => {
       const btn = e.target.closest('#submit-listing-btn'); if (!btn) return;
       stop(e);
@@ -76,9 +97,9 @@
         const details = [...document.querySelectorAll('[id^=step-] input, [id^=step-] select, [id^=step-] textarea')]
           .filter((i) => i.type !== 'file' && (!/radio|checkbox/.test(i.type) || i.checked))
           .map((i) => `${i.name || i.id || i.closest('label')?.textContent.trim().slice(0, 40)}: ${i.value}`).join('\n');
-        const f = new FormData(); f.append('details', details);
+        const f = new FormData(); f.append('details', details); f.append('original', original.value); f.append('used', used.value); f.append('kind', kids() ? 'little' : 'women'); f.append('price', price.value);
         for (const file of pick.files) f.append('photo', await shrink(file), 'p.jpg');
-        await call('/api/listings', f);
+        const res = await call('/api/listings', f); if (res.flags) alert('Photo check notes: ' + res.flags);
         document.querySelectorAll('[id^=step-]').forEach((s) => s.classList.toggle('hidden', s.id !== 'step-confirm'));
       } catch (err) { alert(err.message); btn.disabled = false; }
     }, true);
@@ -98,4 +119,16 @@
       card.append(row); list.append(card);
     }
   })();
+})();
+
+// Pricing rules shown to sellers; numbers come from worker/pricing.js.
+(async function () {
+  const page = location.pathname.replace(/^\/|\.html$/g, '');
+  if (!['sell', 'listing-standards', 'submit-listing'].includes(page)) return;
+  const P = await (await fetch('/api/pricing')).json();
+  if (page !== 'submit-listing') {
+    const s = document.createElement('section'); s.style.cssText = 'max-width:720px;margin:32px auto;padding:0 20px';
+    s.innerHTML = `<h2 style="font-size:24px">Pricing rules</h2><ul><li>Used under 3 months: up to ${P.caps.lt3}% of original price.</li><li>Used 3 to 6 months: up to ${P.caps.m3to6}%.</li><li>Used over 6 months: up to ${P.caps.gt6}%.</li><li>Deducted on sale: ${P.commission}% platform fee and ₹${P.delivery} delivery share.</li></ul>`;
+    (document.querySelector('main') || document.body).append(s);
+  }
 })();
