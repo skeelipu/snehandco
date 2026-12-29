@@ -1,3 +1,4 @@
+import { PRICING, quote } from './pricing.js';
 // Email-OTP accounts, listings with photos, admin. All data in D1.
 const json = (d, status = 200, headers = {}) => Response.json(d, { status, headers });
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -11,6 +12,8 @@ export async function api(req, env, path) {
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   const post = req.method !== 'GET';
   if (post && req.headers.get('origin') !== new URL(req.url).origin) return json({ error: 'Bad origin' }, 403);
+  if (path === '/api/pricing') return json(PRICING);
+  if (path === '/api/quote') { const s = new URL(req.url).searchParams; return json(quote(+s.get('original'), s.get('used'), +s.get('price'), s.get('kind'))); }
   if (path === '/api/otp/send' && post) {
     const email = String((await req.json()).email || '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Enter a valid email' }, 400);
@@ -37,15 +40,24 @@ export async function api(req, env, path) {
   const me = await session(req, env);
   if (!me) return json({ error: 'Sign in first' }, 401);
   if (path === '/api/me') return json(me);
+  if (path === '/api/wishlist') {
+    if (!post) return json({ items: JSON.parse((await q('SELECT items FROM wishlists WHERE email=?', me.email).first('items')) || '[]') });
+    const items = [...new Set((await req.json()).items)].slice(0, 100).map((x) => String(x).slice(0, 120));
+    await q('INSERT OR REPLACE INTO wishlists VALUES (?,?)', me.email, JSON.stringify(items)).run();
+    return json({ ok: true });
+  }
   if (path === '/api/listings' && post) {
     const f = await req.formData(), photos = f.getAll('photo');
     if (!photos.length || photos.length > 4 || photos.some((p) => p.type !== 'image/jpeg' || p.size > 1e6)) return json({ error: 'Add 1 to 4 photos' }, 400);
     if ((await q('SELECT COUNT(*) n FROM listings WHERE email=? AND created>?', me.email, Date.now() - 864e5).first('n')) >= 10) return json({ error: 'Daily limit reached' }, 429);
+    const original = +f.get('original'), used = String(f.get('used')), price = +f.get('price'), m = quote(original, used, price, String(f.get('kind')));
+    if (!m.ok) return json({ error: `Price not allowed. Maximum ₹${m.max}` }, 400);
+    const flags = await check(env, photos.slice(0, 2));
     const id = crypto.randomUUID();
-    const rows = [q("INSERT INTO listings VALUES (?,?,?,'pending',?)", id, me.email, String(f.get('details')).slice(0, 4000), Date.now())];
+    const rows = [q("INSERT INTO listings VALUES (?,?,?,'pending',?)", id, me.email, `PRICE ₹${price} | original ₹${original} (${used}) | fee ₹${m.commission} | delivery ₹${m.delivery} | payout ₹${m.payout}\nAI CHECK: ${flags || 'no issues seen'}\n` + String(f.get('details')).slice(0, 4000), Date.now())];
     for (const p of photos) rows.push(q('INSERT INTO photos VALUES (?,?,?)', crypto.randomUUID(), id, await p.arrayBuffer()));
     await env.DB.batch(rows);
-    return json({ ok: true });
+    return json({ ok: true, flags });
   }
   if (!me.admin) return json({ error: 'Admin only' }, 403);
   if (path === '/api/listings') return json((await q('SELECT l.*, (SELECT group_concat(id) FROM photos WHERE listing_id=l.id) photos FROM listings l ORDER BY created DESC LIMIT 100').all()).results);
@@ -58,4 +70,19 @@ export async function api(req, env, path) {
   const pid = path.match(/^\/api\/photo\/([\w-]+)$/)?.[1];
   const row = pid && (await q('SELECT bytes FROM photos WHERE id=?', pid).first());
   return row ? new Response(new Uint8Array(row.bytes), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private' } }) : json({ error: 'Not found' }, 404);
+}
+
+// Advisory only: admin always decides.
+async function check(env, photos) {
+  try {
+    const content = [{ type: 'text', text: 'Inspect these used clothing photos. List visible stains, holes, tears, heavy fading or pilling, or unclear photos, in under 30 words. If none, reply only OK.' }];
+    for (const p of photos) {
+      let bin = ''; for (const b of new Uint8Array(await p.arrayBuffer())) bin += String.fromCharCode(b);
+      content.push({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + btoa(bin) } });
+    }
+    const r = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', { messages: [{ role: 'user', content }], max_tokens: 1000 });
+    const out = (r.choices?.[0]?.message?.content || r.response || '').trim();
+    if (!out) return 'AI check unavailable';
+    return /^ok\.?$/i.test(out) ? '' : out.slice(0, 300);
+  } catch (e) { console.log('AI check failed', e.message); return 'AI check unavailable'; }
 }

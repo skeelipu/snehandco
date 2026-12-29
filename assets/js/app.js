@@ -7,23 +7,53 @@
     const d = await r.json(); if (!r.ok) throw new Error(d.error); return d;
   };
 
-  // Wishlist: kept in this browser.
-  const read = () => { try { return JSON.parse(localStorage.getItem('sneh-saved')) || []; } catch { return []; } };
+  // Wishlist. Signed in: saved to the account. Guest: until the browser closes.
+  const guest = () => { try { return JSON.parse(decodeURIComponent(document.cookie.match(/(?:^|; )wl=([^;]*)/)?.[1] || '[]')); } catch { return []; } };
+  const setGuest = (v) => { document.cookie = `wl=${encodeURIComponent(JSON.stringify(v))}; Path=/; SameSite=Lax` + (v.length ? '' : '; Max-Age=0'); };
+  let saved = guest(), member = false;
   const itemName = (b) => { const l = b.getAttribute('aria-label') || ''; return l === 'Save garment' ? document.querySelector('h1')?.textContent.trim() : l.match(/^Save (.+)/)?.[1]; };
+  const hearts = [...document.querySelectorAll('button[aria-label="Saved garments"]')];
+  const badges = hearts.map((h) => {
+    h.querySelector('#saved-count-badge')?.remove();
+    const n = document.createElement('span');
+    n.style.cssText = 'position:absolute;top:-2px;right:-2px;min-width:16px;border-radius:99px;background:#b3261e;color:#fff;font:600 11px/16px system-ui;text-align:center';
+    h.style.position = 'relative'; h.append(n); return n;
+  });
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position:fixed;top:96px;right:12px;z-index:100;width:min(300px,90vw);max-height:60vh;overflow:auto;background:#fff;color:#222;border:1px solid #ccc;border-radius:8px;padding:12px';
+  panel.hidden = true; document.body.append(panel);
   const paint = () => {
-    const saved = read();
     document.querySelectorAll('button[aria-label^="Save "]').forEach((b) => {
       const on = saved.includes(itemName(b)), icon = b.querySelector('.material-symbols-outlined');
       b.setAttribute('aria-pressed', on);
-      if (icon) { icon.style.fontVariationSettings = `'FILL' ${on ? 1 : 0}`; icon.style.color = on ? '#b3261e' : ''; }
+      if (icon) { icon.textContent = on ? 'favorite' : 'favorite_border'; icon.style.fontVariationSettings = `'FILL' ${on ? 1 : 0}`; icon.style.color = on ? '#b3261e' : ''; }
     });
-    if ($('saved-count-badge')) { $('saved-count-badge').textContent = saved.length; $('saved-count-badge').classList.toggle('hidden', !saved.length); }
+    badges.forEach((n) => { n.textContent = saved.length; n.hidden = !saved.length; });
+    panel.textContent = saved.length ? 'Saved garments' : 'Nothing saved yet.';
+    saved.forEach((name) => {
+      const row = document.createElement('p'), x = document.createElement('button');
+      row.style.cssText = 'display:flex;justify-content:space-between;gap:8px;margin-top:8px';
+      x.textContent = 'Remove'; x.style.textDecoration = 'underline'; x.onclick = (e) => { e.stopPropagation(); toggle(name); };
+      row.append(name, x); panel.append(row);
+    });
   };
+  const keep = () => member ? call('/api/wishlist', { items: saved }).catch(() => alert('Could not save to your account.')) : setGuest(saved);
+  const toggle = async (name) => { await ready; saved = saved.includes(name) ? saved.filter((x) => x !== name) : [...saved, name]; paint(); keep(); };
+  const ready = (async () => {
+    try {
+      const d = await call('/api/wishlist');
+      member = true;
+      const extra = guest();
+      saved = [...new Set([...d.items, ...extra])];
+      if (extra.length) { await call('/api/wishlist', { items: saved }); setGuest([]); }
+    } catch {}
+    paint();
+  })();
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.getAttribute('aria-label') === 'Saved garments') { stop(e); alert(read().join('\n') || 'Nothing saved yet'); return; }
+    if (b.getAttribute('aria-label') === 'Saved garments') { stop(e); panel.hidden = !panel.hidden; return; }
     const n = itemName(b);
-    if (n) { stop(e); const s = read(); try { localStorage.setItem('sneh-saved', JSON.stringify(s.includes(n) ? s.filter((x) => x !== n) : [...s, n])); } catch {} paint(); }
+    if (n) { stop(e); toggle(n); }
     if (b.id === 'pay-btn') { stop(e); alert('Payments are not open yet. No order placed.'); }
   }, true);
   paint();
