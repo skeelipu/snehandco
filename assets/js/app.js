@@ -4,7 +4,9 @@
   const stop = (e) => { e.preventDefault(); e.stopImmediatePropagation(); };
   const call = async (url, body) => {
     const r = await fetch(url, body && { method: 'POST', body: body instanceof FormData ? body : JSON.stringify(body) });
-    const d = await r.json(); if (!r.ok) throw new Error(d.error); return d;
+    const d = await r.json().catch(() => null);
+    if (!d) throw new Error(`Server not reachable (code ${r.status}). Please try again later.`);
+    if (!r.ok) throw new Error(d.error); return d;
   };
 
   // Wishlist. Signed in: saved to the account. Guest: until the browser closes.
@@ -74,7 +76,10 @@
       try {
         if (e.target === start) {
           email = input.value.trim(); await call('/api/otp/send', { email });
-          start.classList.add('hidden'); $('step-otp').classList.remove('hidden'); $('otp-target').textContent = email;
+          const next = $('step-otp');
+          start.hidden = true; start.classList.add('hidden'); next.hidden = false; next.classList.remove('hidden');
+          next.querySelectorAll('input').forEach((i) => { i.value = ''; });
+          if ($('otp-target')) $('otp-target').textContent = email;
         } else {
           const code = [...e.target.querySelectorAll('input')].map((i) => i.value).join('');
           const d = await call('/api/otp/verify', { email, code, name: $('signup-name')?.value });
