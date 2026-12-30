@@ -5,3 +5,7 @@ CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, email TEXT, expires
 CREATE TABLE IF NOT EXISTS listings (id TEXT PRIMARY KEY, email TEXT, details TEXT, status TEXT, created INTEGER);
 CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, listing_id TEXT, bytes BLOB);
 CREATE TABLE IF NOT EXISTS wishlists (email TEXT PRIMARY KEY, items TEXT);
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, buyer TEXT, item TEXT, status TEXT, courier TEXT, link TEXT, delivered INTEGER, ret TEXT, note TEXT, photo TEXT, reply TEXT, created INTEGER);
+CREATE TABLE IF NOT EXISTS listing_meta (id TEXT PRIMARY KEY, title TEXT, brand TEXT, size TEXT, colour TEXT, location TEXT, sub TEXT, band TEXT, kind TEXT, price INTEGER, renewed INTEGER);
+CREATE TABLE IF NOT EXISTS order_info (order_id TEXT PRIMARY KEY, listing_id TEXT, phone TEXT, address TEXT);
+CREATE TABLE IF NOT EXISTS renewals (token TEXT PRIMARY KEY, listing_id TEXT, sent INTEGER);

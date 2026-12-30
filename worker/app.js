@@ -1,4 +1,6 @@
 import { PRICING, quote } from './pricing.js';
+import { ordersApi } from './orders-api.js';
+import { publicApi, buy } from './shop.js';
 // Email-OTP accounts, listings with photos, admin. All data in D1.
 const json = (d, status = 200, headers = {}) => Response.json(d, { status, headers });
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -11,6 +13,8 @@ export async function session(req, env) {
 export async function api(req, env, path) {
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   const post = req.method !== 'GET';
+  const open = await publicApi(req, env, path);
+  if (open) return open;
   if (post && req.headers.get('origin') !== new URL(req.url).origin) return json({ error: 'Bad origin' }, 403);
   if (path === '/api/pricing') return json(PRICING);
   if (path === '/api/quote') { const s = new URL(req.url).searchParams; return json(quote(+s.get('original'), s.get('used'), +s.get('price'), s.get('kind'))); }
@@ -40,6 +44,8 @@ export async function api(req, env, path) {
   const me = await session(req, env);
   if (!me) return json({ error: 'Sign in first' }, 401);
   if (path === '/api/me') return json(me);
+  if (path === '/api/buy' && post) return buy(req, env, me, json);
+  if (path === '/api/orders' || path.startsWith('/api/orders/')) return ordersApi(req, env, path, me, q, json);
   if (path === '/api/wishlist') {
     if (!post) return json({ items: JSON.parse((await q('SELECT items FROM wishlists WHERE email=?', me.email).first('items')) || '[]') });
     const items = [...new Set((await req.json()).items)].slice(0, 100).map((x) => String(x).slice(0, 120));
@@ -56,6 +62,8 @@ export async function api(req, env, path) {
     const id = crypto.randomUUID();
     const rows = [q("INSERT INTO listings VALUES (?,?,?,'pending',?)", id, me.email, `PRICE ₹${price} | original ₹${original} (${used}) | fee ₹${m.commission} | delivery ₹${m.delivery} | payout ₹${m.payout}\nAI CHECK: ${flags || 'no issues seen'}\n` + String(f.get('details')).slice(0, 4000), Date.now())];
     for (const p of photos) rows.push(q('INSERT INTO photos VALUES (?,?,?)', crypto.randomUUID(), id, await p.arrayBuffer()));
+    const t = (k) => String(f.get(k) || '').slice(0, 80);
+    rows.push(q('INSERT INTO listing_meta VALUES (?,?,?,?,?,?,?,?,?,?,?)', id, t('title') || 'Pre-loved garment', t('brand'), t('size'), t('colour'), t('location'), t('sub'), t('band'), t('kind'), price, Date.now()));
     await env.DB.batch(rows);
     return json({ ok: true, flags });
   }
@@ -64,7 +72,7 @@ export async function api(req, env, path) {
   if (path === '/api/review' && post) {
     const { id, status } = await req.json();
     if (!['approved', 'rejected'].includes(status)) return json({ error: 'Bad status' }, 400);
-    await q('UPDATE listings SET status=? WHERE id=?', status, id).run();
+    await q("UPDATE listings SET status=? WHERE id=? AND status IN ('pending','approved','rejected')", status, id).run();
     return json({ ok: true });
   }
   const pid = path.match(/^\/api\/photo\/([\w-]+)$/)?.[1];

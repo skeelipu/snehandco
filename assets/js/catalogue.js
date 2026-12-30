@@ -2,7 +2,7 @@
   const little = location.pathname.includes('little');
   const tabs = little
     ? [['0-3 months', 0, 3], ['3-6 months', 3, 6], ['6-9 months', 6, 9], ['9-12 months', 9, 12], ['1-2 years', 12, 24], ['2-4 years', 24, 48], ['4-6 years', 48, 72], ['6-9 years', 72, 108], ['9-12 years', 108, 144]]
-    : [['Everyday'], ['Maternity'], ['Nursing']];
+    : [['Everyday'], ['Maternity'], ['Nursing'], ['Occasion Wear'], ['Western Wear']];
   const grid = document.getElementById('product-grid');
   const cards = [...grid.querySelectorAll('article')];
   const months = (s) => { const n = (s.match(/\d+/g) || []).map(Number); const k = /y/i.test(s) ? 12 : 1; return n.length > 1 ? [n[0] * k, n[1] * k] : null; };
@@ -11,7 +11,7 @@
     if (little) { const a = months(c.dataset.age || ''); return !!a && a[0] < t[2] && a[1] > t[1]; }
     if (c.dataset.category.includes('Little')) return false;
     const title = c.textContent; // subcategory "Maternity & Nursing" is too broad
-    const kind = /nursing|feeding/i.test(title) ? 'Nursing' : /maternity|pregnan/i.test(title) ? 'Maternity' : 'Everyday';
+    const kind = ['Everyday', 'Maternity', 'Nursing', 'Occasion Wear', 'Western Wear'].includes(c.dataset.subcategory) ? c.dataset.subcategory : /nursing|feeding/i.test(title) ? 'Nursing' : /maternity|pregnan/i.test(title) ? 'Maternity' : 'Everyday';
     return kind === t[0];
   };
   const bar = document.createElement('div'); bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px';

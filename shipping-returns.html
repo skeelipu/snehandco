@@ -2,127 +2,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shipping, Returns &amp; Policies — Sneh &amp; Co. — Sneh Preloved</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#344635',
-        'on-primary': '#FFFFFF',
-        'primary-container': '#4B5E4B',
-        'on-primary-container': '#F6FFF1',
-        'secondary': '#506351',
-        'on-secondary': '#FFFFFF',
-        'secondary-container': '#D0E5CE',
-        'on-secondary-container': '#233525',
-        'tertiary': '#633435',
-        'on-tertiary': '#FFFFFF',
-        'tertiary-container': '#FFEDEC',
-        'on-tertiary-container': '#4E2325',
-        'dusty-rose': '#B57A7A',
-        'background': '#FFF8F4',
-        'on-background': '#201B13',
-        'surface': '#FFF8F4',
-        'surface-dim': '#E4D8CC',
-        'surface-bright': '#FFF8F4',
-        'surface-container-lowest': '#FFFFFF',
-        'surface-container-low': '#FEF2E5',
-        'surface-container': '#F8ECE0',
-        'surface-container-high': '#F2E6DA',
-        'surface-container-highest': '#EDE1D4',
-        'on-surface': '#201B13',
-        'surface-variant': '#E0E4DB',
-        'on-surface-variant': '#434842',
-        'outline': '#747871',
-        'outline-variant': '#C3C8C0',
-        'inverse-surface': '#362F27',
-        'inverse-on-surface': '#FBEFE2',
-        'error': '#BA1A1A',
-        'on-error': '#FFFFFF',
-        'error-container': '#FFDAD6',
-        'on-error-container': '#93000A',
-        'success': '#2E6B42',
-        'on-success': '#FFFFFF',
-        'success-container': '#DDF3E4',
-        'on-success-container': '#163B22',
-        'warning': '#8C5A00',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FFF0D4',
-        'on-warning-container': '#4A2E00',
-        'info': '#2B5B7A',
-        'on-info': '#FFFFFF',
-        'info-container': '#DCEEF8',
-        'on-info-container': '#14344A',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'section-lg': '96px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Lato"', 'sans-serif'],
-        'body': ['"Lato"', 'sans-serif'],
-        'label': ['"Lato"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '500' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
-        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
-        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
-        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
-        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
-        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
-        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
-        'surface-exit': '160ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
@@ -141,7 +20,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
-<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script></head>
+<link href="favicon.ico" rel="icon"/><link href="favicon-32.png" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><script async src="https://www.googletagmanager.com/gtag/js?id=G-089S2098W9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-089S2098W9")</script><link rel="stylesheet" href="/assets/css/styles.css"></head>
 <body class="bg-surface text-on-surface font-body antialiased"><div style="background:#3b2f2a;color:#fff;text-align:center;padding:6px;font-size:13px">Demo: no real orders or payments yet. <a href="index.html"><u>Home</u></a> · <a href="sign-up.html"><u>Sign up</u></a> · <a href="sign-in.html"><u>Sign in</u></a></div>
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -201,95 +80,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </header>
 
-    <main id="top" class="flex-1">
-
-      <!-- Policy Header & Tabs -->
-      <section class="bg-surface-container-low border-b border-outline-variant">
-        <div class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
-          <span class="font-label text-label-sm text-secondary uppercase tracking-widest">Sneh Preloved · Trust &amp; Governance</span>
-          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Shipping, Returns &amp; Policies</h1>
-          <p class="font-body text-body-md text-on-surface-variant">
-            Clear, plain-spoken terms for our Bengaluru preloved clothing pilot.
-          </p>
-
-          <div role="tablist" aria-label="Policy sections" class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
-            <button type="button" role="tab" aria-selected="true" onclick="showPolicy(&#39;shipping&#39;, this)" class="policy-tab rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md">Shipping &amp; Returns</button>
-            <button type="button" role="tab" aria-selected="false" onclick="showPolicy(&#39;privacy&#39;, this)" class="policy-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-4 py-2 font-label text-label-md">Privacy Policy</button>
-            <button type="button" role="tab" aria-selected="false" onclick="showPolicy(&#39;terms&#39;, this)" class="policy-tab rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant px-4 py-2 font-label text-label-md">Terms &amp; Conditions</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Policy Content -->
-      <section class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-xl py-section">
-
-        <!-- 1. Shipping & Returns -->
-        <article id="policy-shipping" class="policy-panel flex flex-col gap-gutter-lg">
-          <h2 class="font-headline text-headline-md text-on-surface">Shipping &amp; Returns (Bengaluru Pilot)</h2>
-
-          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-on-surface">1. Seller-Retained Pickup &amp; 24-Hour Reconfirmation</h3>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-              Sneh &amp; Co. does not warehouse preloved clothing. When you place an order, your payment is held in escrow and the seller has 24 hours to reconfirm the garment&#39;s availability and freshly laundered condition. If the seller does not reconfirm, your order is cancelled automatically with an instant full refund.
-            </p>
-          </div>
-
-          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-on-surface">2. Bengaluru Delivery Timelines &amp; Fees</h3>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-              Doorstep delivery across Bengaluru neighbourhoods takes 2–4 business days after seller reconfirmation.
-            </p>
-          </div>
-
-          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-on-surface">3. 48-Hour Mismatch Return Policy</h3>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-              Because every preloved piece is one-of-a-kind, we do not offer change-of-mind returns. However, if a garment arrives with an undisclosed stain, tear, broken closure, or incorrect size label, report it within 48 hours of delivery for a free doorstep pickup and full refund.
-            </p>
-          </div>
-        </article>
-
-        <!-- 2. Privacy Policy -->
-        <article id="policy-privacy" hidden class="policy-panel flex flex-col gap-gutter-lg">
-          <h2 class="font-headline text-headline-md text-on-surface">Privacy Policy</h2>
-
-          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-on-surface">1. Information We Collect</h3>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-              We collect only what is needed to run Sneh Preloved safely: your name, verified Indian mobile number, Bengaluru pickup or delivery address, and—for sellers—your UPI ID for post-delivery payouts.
-            </p>
-          </div>
-
-          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-on-surface">2. How Your Details Are Shared</h3>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-              Public listings only display a seller&#39;s first name/initial and Bengaluru neighbourhood (for example, &#34;Indiranagar&#34;). Exact street addresses and phone numbers are never shown publicly and are shared only with our courier partner for scheduled pickup and delivery.
-            </p>
-          </div>
-        </article>
-
-        <!-- 3. Terms & Conditions -->
-        <article id="policy-terms" hidden class="policy-panel flex flex-col gap-gutter-lg">
-          <h2 class="font-headline text-headline-md text-on-surface">Terms &amp; Conditions</h2>
-
-          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-on-surface">1. Clothing-Only Marketplace Scope</h3>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-              Sneh Preloved currently accepts preloved women&#39;s clothing (Sneh Everyday) and children&#39;s clothing up to 12 years (Sneh Little). Toys, baby gear, footwear, accessories, and household goods are not permitted.
-            </p>
-          </div>
-
-          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-on-surface">2. Approval-First Moderation</h3>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-              All submissions remain private in Pending Review until approved by Sneh &amp; Co. Sellers are limited to 5 submissions per day during the Bengaluru pilot and must submit 4 unedited photographs of the actual garment.
-            </p>
-          </div>
-        </article>
-
-      </section>
-
-    </main>
+    <main id="top" class="flex-1"><section style="max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.7"><h1 style="font-size:28px">Shipping &amp; Returns (Bengaluru Pilot)</h1><h2>Delivery</h2><p>Status moves through: Confirmed, Pickup booked, Picked up, Out for delivery, Delivered. Updates are added manually and appear in <a href="orders.html"><u>My Orders</u></a>.</p><h2>Returns</h2><p>We do not accept change-of-mind or size returns. A return is accepted only for damage that was not described on the platform, such as a stain, tear or broken closure. Request it from My Orders within 48 hours of delivery, with a photo. Sneh &amp; Co. reviews each request and accepts or rejects it.</p><p>Return status: Requested, Approved or Rejected, Picked up, Received, Refunded.</p><p style="max-width:720px;margin:0 auto;padding:12px 20px">Delivery within Bengaluru: within 48 hours of ordering. Delivery charge: ₹50 for the buyer, ₹50 deducted from the seller.</p></section></main>
 
     <!-- Footer (Shell Parity) -->
     <footer class="bg-surface-container border-t border-outline-variant">
@@ -304,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
             <p class="font-body text-body-sm text-on-surface-variant">
-              Sneh Preloved — a curated, approval-first preloved clothing marketplace for women and children in India. Pilot community in Bengaluru.
+              Sneh Preloved — a curated, approval-first pre-loved clothing marketplace for women and children in India. Pilot community in Bengaluru.
             </p>
           </div>
 

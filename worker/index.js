@@ -8,9 +8,14 @@ import adminExport from '../netlify/functions/admin-export.mjs';
 
 import { api, session } from './app.js';
 
+import { catalogue, product, renewalCheck } from './shop.js';
+
 const fns = { vote, counts, survey, suggest, 'admin-export': adminExport };
 
 export default {
+  async scheduled(event, env) {
+    await renewalCheck(env);
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     let path;
@@ -23,6 +28,12 @@ export default {
       return new Response(r.body, { status: r.statusCode, headers: r.headers });
     }
     if (fns[name]) return fns[name](req);
+    const page = path.match(/^\/(catalogue_women|catalogue_little|product)(\.html)?$/)?.[1];
+    if (page && req.method === 'GET') {
+      if (page === 'product' && !url.searchParams.get('id')) return Response.redirect(url.origin + '/catalogue_women', 302);
+      const res = await env.ASSETS.fetch(new Request(url.origin + '/' + page)); // no cache headers, always render fresh
+      return page === 'product' ? product(env, res, url.searchParams.get('id')) : catalogue(env, res, page === 'catalogue_little');
+    }
     return env.ASSETS.fetch(req);
   },
 };

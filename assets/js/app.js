@@ -79,7 +79,7 @@
           const code = [...e.target.querySelectorAll('input')].map((i) => i.value).join('');
           const d = await call('/api/otp/verify', { email, code, name: $('signup-name')?.value });
           const next = new URLSearchParams(location.search).get('next');
-          location.href = next === 'submit-listing' ? '/submit-listing' : d.admin ? '/admin' : '/';
+          location.href = /^\/product\?id=[\w-]+$/.test(next) ? next : next === 'submit-listing' ? '/submit-listing' : d.admin ? '/admin' : '/';
         }
       } catch (err) { alert(err.message); }
     }, true);
@@ -106,7 +106,7 @@
     [...s2.querySelectorAll('input[type=text]')].find((i) => i.value === '1 year')?.replaceWith(used);
     const kids = () => document.querySelector('#step-1 input[value="Sneh Little"]').checked;
     const groups = () => {
-      fill(sub, (kids() ? ['Baby and toddler clothing', 'Everyday clothing', 'Festive wear'] : ['Everyday', 'Maternity', 'Nursing']).map((x) => [x, x]));
+      fill(sub, (kids() ? ['Baby and toddler clothing', 'Everyday clothing', 'Festive wear'] : ['Everyday', 'Maternity', 'Nursing', 'Occasion Wear', 'Western Wear']).map((x) => [x, x]));
       fill(age, (kids() ? ['0-3 months', '3-6 months', '6-9 months', '9-12 months', '1-2 years', '2-4 years', '4-6 years', '6-9 years', '9-12 years'] : ['Adult']).map((x) => [x, x]));
     };
     const note = document.createElement('p'); note.style.cssText = 'font-weight:600;margin:12px 0'; s2.append(note);
@@ -127,7 +127,9 @@
         const details = [...document.querySelectorAll('[id^=step-] input, [id^=step-] select, [id^=step-] textarea')]
           .filter((i) => i.type !== 'file' && (!/radio|checkbox/.test(i.type) || i.checked))
           .map((i) => `${i.name || i.id || i.closest('label')?.textContent.trim().slice(0, 40)}: ${i.value}`).join('\n');
-        const f = new FormData(); f.append('details', details); f.append('original', original.value); f.append('used', used.value); f.append('kind', kids() ? 'little' : 'women'); f.append('price', price.value);
+        const f = new FormData(); f.append('details', details);
+        const [title, brand, size, colour, place] = [...s2.querySelectorAll('input[type=text]')].map((i) => i.value);
+        Object.entries({ title, brand, size, colour, location: place, sub: sub.value, band: age.value }).forEach(([k, v]) => f.append(k, v)); f.append('original', original.value); f.append('used', used.value); f.append('kind', kids() ? 'little' : 'women'); f.append('price', price.value);
         for (const file of pick.files) f.append('photo', await shrink(file), 'p.jpg');
         const res = await call('/api/listings', f); if (res.flags) alert('Photo check notes: ' + res.flags);
         document.querySelectorAll('[id^=step-]').forEach((s) => s.classList.toggle('hidden', s.id !== 'step-confirm'));
@@ -162,3 +164,16 @@
     (document.querySelector('main') || document.body).append(s);
   }
 })();
+
+// Buying: sign in, then place a pay-on-delivery order.
+document.addEventListener('submit', async (e) => {
+  if (e.target.id !== 'buy-form') return;
+  e.preventDefault();
+  const form = e.target, id = form.dataset.id, btn = form.querySelector('button');
+  btn.disabled = true;
+  const r = await fetch('/api/buy', { method: 'POST', body: JSON.stringify({ id, ...Object.fromEntries(new FormData(form)) }) });
+  if (r.status === 401) return void (location.href = '/sign-in?next=' + encodeURIComponent('/product?id=' + id));
+  const d = await r.json();
+  if (r.ok) location.href = '/orders';
+  else { alert(d.error); btn.disabled = false; }
+});
